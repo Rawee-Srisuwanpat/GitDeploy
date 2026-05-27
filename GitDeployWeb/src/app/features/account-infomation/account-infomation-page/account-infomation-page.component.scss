@@ -1,0 +1,214 @@
+:host ::ng-deep .mat-tab-label {
+  color: #2998a7 !important;
+}
+
+.icon-black {
+   color: #000000; 
+   width: 100% !important;
+   text-align: center;
+}
+
+.tab-text {
+  color: #000000; 
+  width: 100% !important;
+  text-align: center;
+}
+
+.tabs-container{
+  position: relative;
+  background: #c9c5c5;
+  width: 70px;
+  //height: 100vh;
+  float: left;
+  z-index: 20;
+  max-height: auto;
+}
+
+.tabs-container label {
+  position: relative;
+  padding: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  display: block;
+  font-size: 13px;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tabs-container label:hover{
+ background: rgba(0, 0, 0, 0.2);
+}
+
+.tab-content {
+  position: relative;
+  background: #eee;
+  width: calc(100% - 70px);
+  min-height: 100vh;
+  padding: 15px;
+  float: left;
+  box-sizing: border-box;
+  z-index: 19;
+  display: none;
+  overflow: hidden !important;
+  height: 100%;
+}
+
+.tab-content:after{
+  content: "";
+  clear: both;
+
+}
+
+.container {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+
+input[name="tab"]{
+ display: none;
+}
+
+input[name="tab"]:checked + .tab-content{
+   display: block;
+ animation: slide 0.5s forwards;
+
+}
+
+.height-100 {
+  height: 100% !important;
+}
+
+:host ::ng-deep .mat-tab-body.mat-tab-body-active {
+  overflow-y: hidden !important;
+}
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: stretch;
+  min-width: 100%;
+  background: red($color: #000000);
+}
+
+
+:host ::ng-deep .mat-tab-body-content {
+  // display: block;
+  // width: 100%;
+  // height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+:host ::ng-deep .mat-tab-body-content {
+  margin-top: 20px !important;
+}
+
+// :host ::ng-deep .mat-tab-group{
+//   height: 100%;
+// }
+// :host ::ng-deep .mat-tab-body-wrapper {
+//   flex-grow: 1;
+// }
+
+.draggable-tabs .mat-tab-header {
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  cursor: grab;
+   white-space: nowrap;
+}
+
+.drag-container .mat-tab-header::-webkit-scrollbar {
+  display: none;
+}
+
+// :host ::ng-deep .mat-tab-label-container {
+//   overflow-x: scroll !important;
+//   scrollbar-width: none; /* Firefox */
+//   -ms-overflow-style: none;  /* IE 10+ */
+
+//   &::-webkit-scrollbar {
+//     background: transparent; /* Chrome/Safari/Webkit */
+//     width: 0px;
+//   }
+// }
+
+
+// :host ::ng-deep .mat-tab-list {
+//   transform: translateX(0px) !important;
+// }
+
+// // ::-webkit-scrollbar {
+// //   width: 0px;
+// //   background: transparent; /* make scrollbar transparent */
+// // }
+
+::ng-deep .mat-tab-header-pagination {
+   display: none !important;
+} 
+
+::ng-deep .mat-tab-header {
+   overflow-x: scroll !important;
+}
+
+::ng-deep .mat-tab-label-container {
+  overflow: visible !important;
+}
+
+::ng-deep .mat-tab-header::-webkit-scrollbar {
+  display: none;
+}
+
+.example-small-box {
+  height: 100vh;
+  min-height: 100%;
+  width: 100%;
+}
+
+.active-tab {
+  display: block !important;
+}
+
+
+@keyframes slide{
+   from{
+       left: 0;//-70px;
+       opacity: 0;
+   }
+   to{
+       left: 0;
+       opacity: 1;
+   }
+}
+
+@media (min-width: 320px) and (max-width: 480px) {
+    .tabs-container{
+      width: 65px !important;
+    }
+
+    .tabs-content-sm {
+      padding: 5px !important;
+    }
+}
+
+:host ::ng-deep mat-sidenav {
+    //top: 65px !important;
+    visibility: visible !important;
+    
+}
+
+:host ::ng-deep .mat-drawer {
+    transform: none !important;
+    display: block !important;
+    //background-color: #c9c5c5 !important;
+    background-color: white !important;
+}
+
+.sidenav {
+    visibility: visible !important;
+}
+
+
+

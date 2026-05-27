@@ -1,0 +1,129 @@
+.container {
+  display: flex;          /* 🔥 ทำให้เป็นแถวเดียว */
+  gap: 16px;
+}
+
+.col {
+  flex: 1;                /* 🔥 แบ่ง 3 ช่องเท่า ๆ กัน */
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+/* ปุ่มจัดกลาง */
+.actions {
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  gap: 10px;
+  align-items: center;
+}
+
+.file-row {
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.file-row.active {
+  background-color: #e6f0ff;
+  border: 1px solid #4da3ff;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* ระยะห่างระหว่างปุ่ม */
+}
+
+.rowCheckBox {
+  display: grid;
+  grid-template-columns: 16px 1fr; /* ลดให้พอดี checkbox */
+  align-items: center;  /* 🔥 เปลี่ยนจาก start → center */
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rowCheckBox input {
+  margin: 0;           /* 🔥 ลบ margin default */
+}
+
+.rowCheckBox label {
+  margin: 0;
+  line-height: 1.2;    /* 🔥 ลด spacing */
+}
+
+/* ============================= */
+/* TABLE LAYOUT (สำคัญที่สุด) */
+/* ============================= */
+:host ::ng-deep .my-table .p-datatable-table {
+  table-layout: fixed !important;   /* ให้ column ขยายตาม content */
+  width: 100%;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+:host ::ng-deep .my-table th {
+  vertical-align: top;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* wrapper ของ header + filter */
+.th-col {
+  display: inline-flex;   /* 🔥 สำคัญ: ไม่ให้ดัน column */
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ============================= */
+/* BODY CELL */
+/* ============================= */
+:host ::ng-deep .my-table td {
+  white-space: normal;        /* ให้ขึ้นบรรทัดใหม่ */
+  word-break: break-word;     /* ตัดคำยาว */
+  overflow-wrap: anywhere;    /* กัน string ยาว ๆ */
+}
+
+/* ============================= */
+/* FILTER INPUT */
+/* ============================= */
+:host ::ng-deep .p-column-filter input {
+  width: 100px;   /* 🔥 ปรับได้ตามต้องการ */
+}
+
+/* calendar ให้ไม่ล้น */
+:host ::ng-deep .p-calendar {
+  width: 120px;
+}
+
+/* ============================= */
+/* กัน header/body width เพี้ยน (scrollable) */
+/* ============================= */
+:host ::ng-deep .p-datatable-scrollable-header-table,
+:host ::ng-deep .p-datatable-scrollable-body-table {
+  table-layout: auto !important;
+}
+
+/* ============================= */
+/* OPTIONAL (ปรับ UI เพิ่ม) */
+/* ============================= */
+
+/* spacing ใน cell */
+:host ::ng-deep .my-table td,
+:host ::ng-deep .my-table th {
+  padding: 8px 10px;
+} 
+
+
+/* zebra style นิดหน่อย */
+:host ::ng-deep .my-table .p-datatable-tbody > tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* hover */
+:host ::ng-deep .my-table .p-datatable-tbody > tr:hover {
+  background: #f1f5f9;
+}
+

@@ -1,0 +1,141 @@
+.container {
+  display: flex;          /* 🔥 ทำให้เป็นแถวเดียว */
+  gap: 16px;
+}
+
+.col {
+  flex: 1;                /* 🔥 แบ่ง 3 ช่องเท่า ๆ กัน */
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 8px;
+
+  max-height: calc(50vh);     /* 👈 ต้องมี calc(100vh - 80px); */
+  overflow-y: auto;      /* 👈 เปิด scroll แนวตั้ง */
+}
+
+/* ปุ่มจัดกลาง */
+.actions {
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  gap: 10px;
+  align-items: center;
+}
+
+.file-row {
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+
+    display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+
+hr {
+  width: 100%;
+  flex: 0 0 100%; /* 👈 สำคัญ */
+}
+
+:host ::ng-deep .my-small-btn {
+  font-size: 13px;
+  padding: 6px 12px !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+  margin-left: 10px;
+}
+
+.file-row span {
+  word-break: break-all; /* 👈 ตัดคำยาว */
+}
+
+.file-row.active {
+  background-color: #e6f0ff;
+  border: 1px solid #4da3ff;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* ระยะห่างระหว่างปุ่ม */
+}
+
+.rowCheckBox {
+  display: grid;
+  grid-template-columns: 16px 1fr; /* ลดให้พอดี checkbox */
+  align-items: center;  /* 🔥 เปลี่ยนจาก start → center */
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rowCheckBox input {
+  margin: 0;           /* 🔥 ลบ margin default */
+}
+
+.rowCheckBox label {
+  margin: 0;
+  line-height: 1.2;    /* 🔥 ลด spacing */
+}
+
+
+:host ::ng-deep .p-autocomplete .p-autocomplete-dropdown {
+  width: 40px;   /* ปรับความกว้างปุ่ม */
+  height: 30px;  /* ปรับความสูง */
+}
+
+:host ::ng-deep .p-autocomplete .p-inputtext  {
+  width: 290px;   /* ปรับความกว้างปุ่ม */
+  height: 30px;  /* ปรับความสูง */
+}
+
+mat-toolbar {
+  flex: 0 0 auto;   /* 🔥 ตัวสำคัญ */
+  min-height: 64px; /* desktop */
+}
+
+mat-toolbar.mat-toolbar {
+  height: 64px;
+}
+
+.page-container {
+  height: calc(100vh - 120px); /* ลบ header / padding */
+  display: flex;
+  flex-direction: column;
+}
+
+:host ::ng-deep .p-table td {
+  white-space: normal;
+ word-break: break-all;      /* 🔥 ตัวนี้สำคัญสุด */
+  overflow-wrap: anywhere;   /* 🔥 ช่วยตัด path ยาว ๆ */
+}
+
+:host ::ng-deep .p-table table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+:host ::ng-deep .file-col {
+  width: 100%;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+
+.menu-item{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    cursor:pointer;
+}
+
+.menu-item:hover{
+    background:#f5f5f5;
+}
+
+.custom-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+}

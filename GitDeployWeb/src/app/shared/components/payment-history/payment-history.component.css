@@ -1,0 +1,394 @@
+@media print {
+  #no-print {
+    display: none !important;
+  }
+
+  #print-area {
+    display: block;
+  }
+}
+
+/* ใช้ style เหมือน input อื่น */
+.input, .custom-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cfdff2;
+  margin-bottom: 15px;
+  background: #f8fbff;
+  font-size: 14px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.orange-bg {
+  background-color: #ff9800 !important; /* ส้มโทนอุ่น */
+  color: #fff !important;
+  /* padding: 16px; */
+}
+
+.no-readonly-style[readonly] {
+  background-color: white !important;
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+input[readonly] {
+  background-color: #f2f2f2;   /* เทาอ่อน */
+  color: #888;                 /* สีตัวอักษรจางลง */
+  cursor: not-allowed;         /* เปลี่ยนเมาส์เป็นห้ามกด */
+  border: 1px solid #ccc;      /* ขอบจาง */
+}
+.btn-layout-print {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  gap: 12px;
+}
+
+/* เพิ่ม hover effect */
+.input:hover, .custom-input:hover {
+  border-color: #a0c4ff;
+}
+
+/* focus effect */
+.input:focus, .custom-input:focus {
+  outline: none;
+  border-color: #1a75ff;
+  box-shadow: 0 0 5px rgba(26, 117, 255, 0.5);
+}
+
+
+.special-note-section {
+    margin-bottom: 30px;
+    /* margin-top: 50px; */
+}
+
+.note-box {
+    /* background-color: #fcebeb;
+    border: 1px solid #e0b4b4;  */
+
+    background-color: #dbdada; 
+    border: 1px solid #0a0a0a; 
+
+    border-radius: 4px;
+    min-height: 100px;
+    padding: 10px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.containerMonth {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.containerMonthVetical {
+  display: flex;
+  flex-direction: column;
+}
+
+.widthDueMonth
+{
+    min-width: 40px;
+    max-width: 40px;
+    height: 20px;
+    line-height: 1;  
+    padding-top: 2px;   /* ปรับให้ชิดบน */
+    padding-bottom: auto; /* ลดช่องว่างล่าง */
+    margin-right: 1px;
+}
+
+.widthDueMonthValue
+{
+   min-width: 40px;
+   max-width: 40px;
+    height: 20px;
+    line-height: 1;  
+    padding-top: 2px;   /* ปรับให้ชิดบน */
+    padding-bottom: auto; /* ลดช่องว่างล่าง */
+    margin-right: 1px;
+}
+
+
+
+.table-scroll {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border: 1px solid #ddd; /* Delikatna ramka naokoło tabeli */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.7em;
+    text-align: right; /* Wszystkie dane wyrównane do prawej */
+}
+
+thead th {
+    font-weight: normal;
+    padding: 8px 5px;
+    border-right: 1px solid #ddd;
+    text-align: center; /* Nagłówki wyrównane do środka */
+}
+
+/* Nagłówki niebieskie */
+.blue-header {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px 4px 0 0;
+    margin-right: 5px;
+    display: inline-block;
+    padding: 5px 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Wiersz z sub-nagłówkami */
+.sub-headers th {
+    background-color: #87CEFA;
+    font-weight: bold;
+    color: #020b0e;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    border-bottom: 2px solid #ddd;
+}
+
+tbody td {
+    padding: 10px 5px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Wyróżniony wiersz - w przykładzie 23/24 */
+.highlighted-row {
+    background-color: #f9f9f9;
+}
+
+
+/* --- Tabela Podsumowania --- */
+
+.summary-table {
+    background-color: #fff;
+    border-top: 2px solid #ddd;
+    font-size: 0.9em;
+    padding: 10px 0;
+    display: flex; /* Użycie flexbox dla układu */
+    flex-direction: column;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    /* margin-bottom: 5px; */
+    /* padding: 5px 0; */
+}
+
+.btn-two-text {
+  width: 100%;                /* ถ้าต้องการเต็มความกว้าง */
+  padding: 10px 15px;
+  /* margin-left: 20px;
+  margin-right: 20px; */
+  display: flex;
+  justify-content: space-between; /* ซ้าย ↔ ขวา */
+  align-items: center;            /* จัดแนวตั้ง */
+  border: 1px solid #d0d9e6;
+  border-radius: 20px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.left-text {
+  text-align: left;
+}
+
+.right-text {
+  text-align: right;
+}
+
+.label {
+    flex: 1; /* Pozwala na zajęcie dostępnej przestrzeni */
+    font-weight: normal;
+    color: #555;
+    padding-left: 5px;
+    background-color: white;
+}
+
+.value {
+    flex: 0 0 150px; /* Stała szerokość dla wartości */
+    font-weight: bold;
+    text-align: right;
+    color: #333;
+    padding-right: 20px;
+    background-color: white;
+}
+
+/* Dodatkowe wyrównanie dla lewych kolumn w wierszach podsumowania */
+.summary-row .label:nth-child(1) {
+    flex: 2;
+    text-align: left;
+    padding-left: 20px;
+    font-weight: bold;
+}
+
+/* Wartości w prawych kolumnach */
+.summary-row .value:nth-child(2) {
+    flex: 1;
+    font-weight: bold;
+}
+
+.summary-row .label:nth-child(3) {
+    flex: 1;
+    text-align: left;
+    font-weight: bold;
+}
+.summary-row .value:nth-child(4) {
+    flex: 1;
+    font-weight: bold;
+}
+
+/* Linia oddzielająca w podsumowaniu */
+.summary-row:nth-child(2) {
+    /* border-bottom: 1px solid #eee; */
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.total-value {
+    color: #000;
+    font-size: 1.1em;
+}
+
+
+
+
+
+/**/
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5faff;
+  padding: 20px;
+  color: #333;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.label {
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cfdff2;
+  margin-bottom: 15px;
+  background: #f8fbff;
+}
+
+.radio-group {
+    
+  margin-bottom: 15px;
+
+   display: flex;
+
+  
+}
+
+.radio-group label {
+  margin-right: 20px;   /* ปรับค่าตามต้องการ */
+}
+
+
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0066cc;
+  margin: 20px 0 10px;
+}
+
+.table-card {
+  padding: 0;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  /* font-size: 14px; */
+}
+
+.table thead {
+  background: #e3f0ff;
+  font-weight: bold;
+}
+
+.table th {
+background-color: #87CEFA;
+ font-weight: bold;
+}
+
+.table th, .table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #dce8f5;
+  
+}
+
+.total-row {
+  background: #fff7c2;
+  font-weight: bold;
+}
+
+.table td:first-child {
+  text-align: left ;
+  padding-left: 20px;
+}
+
+/* --- Print Info --- */
+/* #print-info {
+  position: absolute;
+  right: 24px;
+  font-size: 11px;
+  color: #444;
+  background: none;
+} */
+
+/* #print-info .row {
+  grid-template-columns: 70px auto;
+  column-gap: 6px;
+  align-items: center;
+} */
+
+/* #print-info .label {
+  text-align: left;
+  color: #666;
+  background: none;
+}
+
+#print-info .value {
+  text-align: left;
+  font-weight: 500;
+  color: #000;
+  background: none;
+} */

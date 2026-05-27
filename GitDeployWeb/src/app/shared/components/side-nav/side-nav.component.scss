@@ -1,0 +1,94 @@
+.sidenav {
+    width: 80px;
+ }
+
+ .noshow {
+  width: 0px !important;
+ }
+  
+  .toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 25px 0;
+    &:hover {
+      cursor: pointer;
+    }
+  }
+  
+  .nav {
+    .active-link {
+      background-color: #fafafa;
+      border-left: solid 3px #1976d2;
+    }
+  
+    .hover {
+      transition-duration: 400ms;
+      transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition-property: transform, border, background-color;
+    }
+  
+    mat-list-item,
+    a {
+      border: none;
+      box-sizing: border-box;
+      text-decoration: none;
+      &:hover {
+        cursor: pointer;
+        background-color: #fafafa;
+        border-left: solid 3px #1976d2;
+      }
+    }
+    mat-icon {
+      color: #1976d2;
+    }
+  }
+
+  a.mat-list-item.active {
+    background: rgba(0, 0, 0, .04);
+  }
+
+  @media (min-width: 320px) and (max-width: 480px) {
+    .sidenav {
+      width: 250px !important;
+    }
+
+    .nav mat-list-item:hover, .nav a:hover {
+      cursor: pointer;
+      background-color: #fafafa;
+      border-left: solid 3px #1976d2;
+    }
+
+    .nav mat-list-item:hover, .nav .item-active-link {
+      cursor: pointer;
+      background-color: #fafafa;
+      border-left: solid 3px #1976d2;
+    }
+  }
+  
+  @media (min-width: 481px) {
+    ::ng-deep span.mat-list-item-content {
+      flex-direction: column !important;
+    }
+
+    ::ng-deep span.mat-list-text {
+      word-wrap: break-word !important;
+      white-space: normal;
+    }
+
+    ::ng-deep mat-list label {
+      padding: 10px !important;
+    }
+
+    .item-active-link {
+      cursor: pointer;
+      background-color: #fafafa;
+      border-left: solid 3px #1976d2;
+    }
+  }
+
+  section {
+    overflow: hidden !important;
+  }
+
+  

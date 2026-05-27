@@ -1,0 +1,160 @@
+.content-break {
+    box-shadow: 0 1px 0 0 rgb(206, 196, 196) !important;
+    margin-bottom: 10px !important;
+    margin-top: 10px !important;
+}
+
+.mat-card {
+    padding: 0 !important;
+}
+
+.item {
+    width: 100%;
+    /* padding: 20px !important; */
+}
+
+.d-col {
+    width: 50%;
+}
+
+.text-content {
+    color: #001850 !important;
+}
+
+.calendar {
+   
+    display: flex;
+    justify-content: center;
+}
+
+
+
+.unselectable {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* color: #cc0000; */
+}
+.icon-blue {
+  /* color: #0B84FF;        
+  font-size: 28px;
+  transition: 0.2s ease; */
+    background: #0B84FF;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.icon-grey {
+  /* color: #0B84FF;        
+  font-size: 28px;
+  transition: 0.2s ease; */
+    background: #888a8b;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.btnClose {
+    /* width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: gray;
+    margin-top: 4px; 
+    margin-left: 4px;  
+    padding-right: 5px;  
+    color: white; 
+    font-size: 12px; */
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-layout {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.no-data-box {
+  width: 100%;
+  height: 200px; /* ปรับได้ */
+  display: flex;
+  justify-content: center;   /* จัดแนวนอน */
+  align-items: center;       /* จัดแนวตั้ง */
+  
+  background: #f8f9fa;
+  border: 1px dashed #c9c9c9;
+  border-radius: 12px;
+
+  padding: 20px;
+  box-sizing: border-box;
+  
+margin-top: 10px;
+}
+
+.no-data-box p {
+  margin: 0;
+  font-size: 18px;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.mat-dialog-content {
+  overflow: hidden !important;
+}
+
+
+.no-scroll-dialog .mat-dialog-container {
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+}
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+  
+
+@media (min-width: 300px) and (max-width: 500px) {
+    .item {
+        word-wrap: break-word !important;
+        white-space: normal;
+    }
+}
+
+
+@media (min-width: 640px) {
+    .calendar {
+        width : 100%;
+        height:  100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .mat-calendar {
+        width : 80%;
+        
+    }
+
+
+}

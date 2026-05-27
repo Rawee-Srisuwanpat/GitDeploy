@@ -1,0 +1,175 @@
+<p-button
+    label="Open Menu"
+    icon="pi pi-bars"
+    (onClick)="openSidebar($event)">
+</p-button>
+
+<div
+    *ngIf="visibleSidebar"
+    class="custom-overlay"
+    (click)="closeSidebar()">
+</div>
+
+
+<p-sidebar
+    [(visible)]="visibleSidebar"
+    position="left"
+    [baseZIndex]="10000"
+    [modal]="false">
+
+    <h3>Menu</h3>
+
+    <div class="menu-item">
+        Dashboard
+    </div>
+
+    <div class="menu-item">
+        Settings
+    </div>
+
+    <div class="menu-item">
+        Users
+    </div>
+
+</p-sidebar>
+
+
+
+
+
+<div class="container">
+
+  <!-- 🔹 Column 0: Result -->
+  <div class="col result">
+    <div class="action-buttons">
+      <h3>Change tbm Config</h3>
+      <!-- <button mat-icon-button (click)="openDialog()">
+        <mat-icon style="color: green;">add</mat-icon>
+      </button>
+
+      <button mat-icon-button (click)="removeDbConfig()">
+        <mat-icon style="color: red;">remove</mat-icon>
+      </button>
+
+      <button mat-icon-button (click)="editDbConfig()">
+        <mat-icon style="color: green;">edit</mat-icon>
+      </button> -->
+    </div>
+
+    <div>
+      <label style="margin-right: 62px;">Database :</label>
+
+      <p-autoComplete [(ngModel)]="valueDropdownGroupName" [dropdown]="true" 
+        [suggestions]="itemsDropdownGroupName"
+         field="group_name"> 
+      </p-autoComplete>
+
+      <!-- <p-button label="New" (click)="addGroup()" styleClass="my-small-btn">
+      </p-button> -->
+
+      <p-button label="Get" (click)="saveGroup()" styleClass="my-small-btn">
+    </p-button>
+    </div>
+
+
+    <div style="margin-top: 10px;margin-bottom: 10px;">
+
+      <!-- <label>
+        <input type="radio" name="mode_status" value="active" [(ngModel)]="mode_status" (change)="onModeChange($event)" />
+        Active
+      </label>
+
+      <label>
+        <input type="radio" name="mode_status" value="inActive" [(ngModel)]="mode_status" (change)="onModeChange($event)"/>
+        InActive
+      </label>
+
+
+
+      <label>
+        <input type="radio" name="mode_RunOneTime" value="oneTime" [(ngModel)]="mode_RunOneTime" (change)="onModeChange($event)" [disabled]="isModeDisable" />
+        Run One Time
+      </label>
+
+      <label>
+        <input type="radio" name="mode_RunOneTime" value="multiTime" [(ngModel)]="mode_RunOneTime" (change)="onModeChange($event)" [disabled]="isModeDisable"/>
+        Run Multi Times
+      </label> -->
+
+     
+
+    </div>
+
+   
+    
+
+
+
+  </div>
+
+
+  <!-- 🔹 Column 1: Files -->
+  <div class="col files">
+   
+    
+     <textarea id="w3review" name="w3review" rows="10" cols="100" ></textarea>
+
+  </div>
+
+
+
+
+
+
+
+</div>
+
+
+
+<div class="page-container">
+
+  <p-treeTable
+    [value]="files"
+    [scrollable]="true"
+    scrollHeight="400px"
+    [tableStyle]="{ 'min-width': '50rem' }">
+
+    <ng-template pTemplate="header">
+        <tr>
+            <th>Files</th>
+            <th>IsActive</th>
+            <th>IsRunOneTime</th>
+        </tr>
+    </ng-template>
+
+    <ng-template
+        pTemplate="body"
+        let-rowNode
+        let-rowData="rowData">
+
+        <tr>
+            <td>
+                <p-treeTableToggler
+                    [rowNode]="rowNode">
+                </p-treeTableToggler>
+
+                {{ rowData.name }}
+            </td>
+
+            <td>
+                {{ rowData.size }}
+            </td>
+
+            <td>
+                {{ rowData.type }}
+            </td>
+        </tr>
+
+    </ng-template>
+
+</p-treeTable>
+ 
+
+</div>
+
+

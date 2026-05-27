@@ -1,0 +1,57 @@
+<div class="container container-sm" fxLayout="row" fxLayoutAlign="center none">
+    <div fxFlex="95%" class="menu-vertical">
+
+        <div class="row">
+            <div class="col-11">
+                <!-- <span style="font-weight: bolder;">{{titleText}}</span> -->
+
+                <div class="three">
+                    <!-- <h1>{{titleText}}</h1> -->
+                </div>
+            </div>
+
+
+            <div class="col-1">
+                <span class="material-icons btnClose" (click)="onCloseDialog()" >
+                    close
+                </span> 
+            </div>
+
+           
+            
+        </div>
+
+        <div class="row">
+
+            <!-- margin-top: 45%; -->
+            <div class="bar-code-dialog">
+                <ngx-barcode [bc-value]="this.barCode" [bc-display-value]="false" class="small"
+                [bc-element-type]="'img'"
+                [bc-font-size]="16" 
+                [bc-width]="2"
+
+                ></ngx-barcode>
+
+                <div class="bar-code-dialog-text"><span>{{this.text}}</span> </div>
+            </div>
+            
+            
+
+        </div>
+
+      
+       
+   
+
+
+
+   
+
+
+
+
+
+
+
+    </div>
+</div>

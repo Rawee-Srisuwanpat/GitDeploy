@@ -1,0 +1,7 @@
+<div class="overlay" (click)="clickOutside($event)">
+  <div #dialogElem [ngClass]="{'horizontal-img': data.width > data.height, 'vertical-img': data.height > data.width}"
+    class="box-dialog">
+
+    <img class="h-100 w-100" [src]="data.img">
+  </div>
+</div>

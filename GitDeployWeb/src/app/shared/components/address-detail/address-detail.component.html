@@ -1,0 +1,24 @@
+<div class="container" fxLayout="row" fxLayoutAlign="center none">
+  <div fxFlex="95%">
+    <mat-card *ngFor="let item of items" class="mb-3">
+      <div class="d-flex">
+        <div class="flex-items content pd-5">
+          <mat-card-title class="mb-2 text-tittle unselectable" text-tittle>{{item.TYP}}</mat-card-title>
+          <mat-card-subtitle class="mb-1 unselectable">{{item.AD1}}</mat-card-subtitle>
+          <mat-card-subtitle class="mb-1 unselectable">{{item.AD2}}</mat-card-subtitle>
+        </div>
+
+        <div class="flex-items area pd-5">
+          <div class="d-flex">
+            <mat-card-subtitle class="mb-0 unselectable">{{item.CT}}</mat-card-subtitle>
+          </div>
+        </div>
+
+        <div class="flex-items blockbutton">
+          <button class="Flex-item"></button>
+          <button class="Flex-item last-node"></button>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</div>

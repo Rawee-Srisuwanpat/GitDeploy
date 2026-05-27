@@ -1,0 +1,112 @@
+<div class="container mat-table-size"  fxLayoutAlign="center none">
+  <div fxFlex="95%" *ngIf="loadAll">
+
+    <mat-card style="padding: 0%;">
+      <mat-card-content>
+        <!-- <h2>Customers</h2> -->
+
+
+        <div class="table-scroll">
+               <table  mat-table [dataSource]="dataSource" matSort>
+
+          <!-- <ng-container matColumnDef="DTTR">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Transaction Date </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.DTTR | date:'dd/MM/yyyy'}} </td>
+          </ng-container> -->
+
+        
+
+          <!-- <ng-container matColumnDef="AMT">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Amount </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.AMT}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="DTCH">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Date </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.DTCH | date:'dd/MM/yyyy'}} </td>
+          </ng-container>>
+
+          <ng-container matColumnDef="RMK">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Remark </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.RMK_INVOICE}} </td>
+          </ng-container> -->
+
+
+<!-- sticky -->
+          <ng-container matColumnDef="Term">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Term(Org) </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.Term}} </td>
+          </ng-container>
+          <ng-container matColumnDef="DueDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Due Date </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.DueDate}} </td>
+          </ng-container>
+          <ng-container matColumnDef="ReceiveDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Recv. Date </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.ReceiveDate}} </td>
+          </ng-container>
+          <ng-container matColumnDef="InstallmentAmountIncVat">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Installment Amount (Inc.VAT) </th>
+            <td mat-cell *matCellDef="let element" class="unselectable text-right"> {{element.InstallmentAmountIncVat}} </td>
+          </ng-container>
+          <ng-container matColumnDef="Discount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Discount </th>
+            <td mat-cell *matCellDef="let element" class="unselectable text-right"> {{element.Discount}} </td>
+          </ng-container>
+
+           <ng-container matColumnDef="ContractBalanceExcVat">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Outstanding Balance (Ex. VAT) </th>
+            <td mat-cell *matCellDef="let element" class="unselectable text-right"> {{element.ContractBalanceExcVat}} </td>
+          </ng-container>
+           <ng-container matColumnDef="PenaltyAmount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Penalty Fee Amount </th>
+            <td mat-cell *matCellDef="let element" class="unselectable text-right"> {{element.PenaltyAmount}} </td>
+          </ng-container>
+           <ng-container matColumnDef="VisitFeeAmount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Visit Fee Amount </th>
+            <td mat-cell *matCellDef="let element" class="unselectable text-right"> {{element.VisitFeeAmount}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="OtherAmount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Other </th>
+            <td mat-cell *matCellDef="let element" class="unselectable text-right"> {{element.OtherAmount}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="PenaltyBalance">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Penalty Balance </th>
+            <td mat-cell *matCellDef="let element" class="unselectable text-right"> {{element.PenaltyBalance}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="VisitFeeBalance">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Visit Fee Balance </th>
+            <td mat-cell *matCellDef="let element" class="unselectable text-right"> {{element.VisitFeeBalance}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+          (click)="selectedRow = row"
+          [class.is-selected]="selectedRow === row"
+          ></tr>
+        </table>
+        </div>
+
+     
+
+        
+
+      </mat-card-content>
+
+      
+    </mat-card>
+
+    <mat-paginator class="mat-paginator-size" [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+
+  </div>
+
+ 
+  
+</div>
+
+
+
+  

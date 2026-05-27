@@ -1,0 +1,24 @@
+<div class="overlay" (click)="clickOutside($event)">
+  <div #dialogElem class="box-dialog">
+    <div class="modal-header flex-column">
+      <button mat-icon-button class="close-button" [mat-dialog-close]="true">
+        <mat-icon class="close-icon" color="warn">close</mat-icon>
+      </button>
+    </div>
+    <div class="box">
+      <div class="box-search-core">
+        <input type="text" class="form-control" (keyup)="filter($event)">
+      </div>
+      <div class="box-result-list">
+        <ul class="list-unstyled boxul">
+          <li class="list-item" *ngFor="let item of templists" (click)="selectedVal(item)">
+            {{item.text}}
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div *ngIf="templists.length > 0" class="example-button-row" (click)="onClose()">
+      <button mat-raised-button color="success" class="btn-clear" class="w-100">Clear</button>
+    </div>
+  </div>
+</div>

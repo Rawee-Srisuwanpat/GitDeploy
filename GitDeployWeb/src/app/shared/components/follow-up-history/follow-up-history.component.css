@@ -1,0 +1,143 @@
+table {
+    width: 100%;
+}
+
+.mat-paginator {
+    width: 100%;
+}
+
+/* :host /deep/ .mat-card {
+    width: 100%;
+} */
+   
+.mat-column-RMK {
+    word-wrap: break-word !important;
+    white-space: unset !important;
+    flex: 0 0 28% !important;
+    width: 30% !important;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  
+    word-break: break-word;
+  
+    -ms-hyphens: auto;
+    -moz-hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+}
+
+:host /deep/  .mat-sort-header-container {
+    justify-content: center !important;
+}
+
+
+/* .example-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 500px;
+    min-width: 300px;
+  }
+  
+  .mat-table {
+    overflow: auto;
+    max-height: 500px;
+  }
+  
+  .mobile-label {
+    display: none;
+  }
+  
+  @media(max-width: 600px) {
+    .mobile-label {
+      width: 80px;
+      display: inline-block;
+          font-weight: bold;
+    }
+  
+    .mat-header-row {
+      display: none;
+    }
+  
+    .mat-row { 
+      flex-direction: column;
+      align-items: start;
+      padding: 8px 24px;
+    }
+  } */
+
+  @media(min-width: 300px) and (max-width: 500px) {
+    table {
+        width: 1000px !important;
+    }
+
+    .mat-paginator-size {
+        width: 1000px !important;
+    }
+
+    :host /deep/  mat-card {
+        width: 1000px !important;
+        padding: 0 !important
+    }
+  }
+
+  .unselectable {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* color: #cc0000; */
+}
+
+  .mat-paginator-size {    
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .mat-table-size {    
+    width: 100%;
+    overflow-x: auto;
+  }
+
+.icon-cell {
+  display: flex;        /* จัดเรียงเป็นแนวนอน */
+  gap: 7px;             /* ระยะห่างระหว่างปุ่ม */
+  align-items: center;  /* จัดไอคอนให้อยู่ตรงกลางแนวตั้ง */
+  margin-top: 20px;
+}
+
+.icon-blue {
+  /* color: #0B84FF;      
+  font-size: 28px;
+  transition: 0.2s ease; */
+   background: #0B84FF;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+
+  .small-circle-icon {
+  width: 30px;            /* กำหนดขนาดวงกลม */
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #1976d2;
+  background-color: #1976d2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0px;             /* ลด padding */
+
+  margin-bottom: 15px;
+}
+
+.no-color {
+  color: white; /* ใช้สีของ parent หรือสี default ของข้อความ */
+  /* background-color: #1976d2; */
+}

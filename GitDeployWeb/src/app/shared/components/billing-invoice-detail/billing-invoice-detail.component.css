@@ -1,0 +1,194 @@
+.unselectable {
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  /* color: #cc0000; */
+}
+
+
+
+
+/* ================= BASE ================= */
+table.mat-table {
+  width: 100%;
+}
+
+/* ================= HEADER ================= */
+.mat-header-row {
+   height: 48px;
+   min-height: 48px;
+}
+
+.mat-header-cell {
+  background: #fff;
+  /* text-align: center; */
+  /* line-height: 48px; */
+  box-sizing: border-box;
+}
+
+/* sticky header */
+.mat-header-row.mat-sticky {
+  top: 0;
+  z-index: 5;
+}
+
+/* ================= BODY ================= */
+.mat-row {
+  height: 48px;
+}
+
+.mat-cell {
+  background: #fff;
+  /* line-height: 48px; */
+  box-sizing: border-box;
+}
+
+/* ================= STICKY COLUMN ================= */
+.mat-cell.mat-sticky {
+  position: sticky;
+  z-index: 2;
+  background: #fff;
+}
+
+.mat-header-cell.mat-sticky {
+  position: sticky;
+  z-index: 6;
+  background: #fff;
+}
+
+/* column offset */
+.mat-column-Term {
+  width: 200px;
+  min-width: 100px;
+  left: 0;
+}
+
+.mat-column-DueDate {
+  width: 150px;
+  min-width: 100px;
+  text-align: center;
+}
+
+.mat-column-ReceiveDate {
+  width: 150px;
+  min-width: 100px;
+  text-align: center;
+}
+
+.mat-column-InstallmentAmountIncVat {
+  width: 150px;
+  flex: 0 0 auto;
+}
+
+
+
+.mat-column-Discount {
+  width: 150px;
+  min-width: 100px;
+  flex: 0 0 auto;
+}
+
+.mat-column-ContractBalanceExcVat {
+  width: 180px;
+  min-width: 100px;
+  flex: 0 0 auto;
+} 
+
+.mat-column-PenaltyAmount {
+  width: 150px;
+  min-width: 100px;
+  flex: 0 0 auto;
+}
+
+.mat-column-VisitFeeAmount {
+  width: 150px;
+  min-width: 100px;
+  flex: 0 0 auto;
+}
+
+
+.mat-column-OtherAmount {
+  width: 150px;
+  min-width: 100px;
+  flex: 0 0 auto;
+}
+
+.mat-column-PenaltyBalance {
+  width: 150px;
+  min-width: 100px;
+  flex: 0 0 auto;
+}
+
+.mat-column-VisitFeeBalance {
+  width: 150px;
+  min-width: 100px;
+  flex: 0 0 auto;
+}
+
+
+
+
+/* 
+.mat-column-ReceiveDate {
+  min-width: 100px;
+  flex: 0 0 auto;
+}
+
+
+
+
+
+
+
+*/
+
+
+/* ================= SELECTED ROW (สำคัญที่สุด) ================= */
+/* ❌ ห้ามใส่ background ที่ tr */
+.mat-row.is-selected {
+  background: transparent;
+}
+
+/* ✅ ใส่ background ที่ cell */
+.mat-row.is-selected .mat-cell {
+  background-color: #e3f2fd;
+}
+
+/* sticky cell ของ row ที่ selected */
+.mat-row.is-selected .mat-cell.mat-sticky {
+  background-color: #e3f2fd;
+}
+
+/* ================= ALIGN ================= */
+.text-right {
+  text-align: right;
+}
+
+
+
+/* ================= SORT HEADER CENTER ================= */
+::ng-deep th.mat-header-cell .mat-sort-header-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.table-scroll {
+  max-height: calc(100vh - 220px); 
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+mat-paginator {
+ width: 100%;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  z-index: 20;
+}
+
+

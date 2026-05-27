@@ -1,0 +1,99 @@
+<div class="container container-sm" fxLayout="row" fxLayoutAlign="center none">
+    <div fxFlex="95%" class="menu-vertical" id="image-section">
+        <mat-card class="mb-3">
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red"></span> {{ this.items.applicationid.toString()[0] == '9' ? 'Account Number' : 'Contract Number'}} </div>
+                    <div class="d-col unselectable">
+                        <p class ="text-normal">
+                            {{ this.items.applicationid.toString()[0] == '9' ? this.items.applicationid.toString().substring(1) :items?.applicationid}}
+                        </p> 
+                    </div>
+                </div>
+            </mat-card-content>
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"> Customer Name</div>
+                    <div class="d-col unselectable" >
+                        <p class ="text-normal">
+                            {{items?.data.fields.FN + ' ' + items?.data.fields.LN }}
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+
+ <!-- [bc-text-align]="'left'" [bc-font-size]="15"  -->
+            <mat-card-content class="content-break">
+               
+                    <div style="text-align: center;">
+                        QR Code สำหรับชำระเงิน
+                    </div>
+                    <div style="display: block; margin-left: auto;margin-right: auto; width: 256px;">
+                        <!-- <qrcode [qrdata]="'|010553705140002 0500200461921 032000001 100000'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> -->
+
+                        <qrcode [qrdata]="this.qrCode"
+                        [width]="256" [errorCorrectionLevel]="'M'"></qrcode>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button id="btnDownload" style="margin-bottom: 30px;" class="btn btn-primary btn-upload" (click)="onLoadQrPicture()"> Download </button>
+                    </div>
+
+                    <div style="text-align: center;margin-top: 10%; font-weight: bold;">
+                        {{this.message}} 
+                    </div>
+
+                   
+
+                    
+                  
+            </mat-card-content>
+
+           
+            <mat-card-content class="content-break">
+                    <!-- <div style="text-align: center;" >
+                        Barcode สำหรับชำระเงิน
+                    </div>  -->
+
+                    <div style="display: block; text-align: center;">
+                        <!-- <ngx-barcode [bc-value]="'|010553705140002 0500200461921 032000001 0'" [bc-display-value]="true" class="small"
+                        [bc-element-type]="'img'"
+                        [bc-font-size]="15" 
+                        [bc-width]="2"
+                        ></ngx-barcode> -->
+
+<!-- 
+                        <ngx-barcode [bc-value]="this.barCode" [bc-display-value]="true" class="small"
+                        [bc-element-type]="'img'"
+                        [bc-font-size]="15" 
+                        [bc-width]="2"
+
+                        (click) ="onClickBarCode()"
+                        ></ngx-barcode> -->
+                    </div> 
+
+                    
+
+                    
+               
+            </mat-card-content>
+
+
+
+         
+        </mat-card>
+
+       
+        
+      
+    </div>
+
+    
+</div>
+
+
+
+
+<!-- https://stackblitz.com/edit/ngx-barcode-demo-bbtqsc?file=app%2Fapp.component.html
+https://www.npmjs.com/package/ngx-barcode?activeTab=readme
+https://www.npmjs.com/package/angularx-qrcode -->

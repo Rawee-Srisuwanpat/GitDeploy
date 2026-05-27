@@ -1,0 +1,68 @@
+
+
+tr.mat-row,
+tr.mat-footer-row {
+  height: 0px !important;
+  //line-height: 10px!important;
+}
+
+th {
+  
+  border-bottom: 1px solid #dad8d8;
+}
+
+
+td.mat-cell {
+  padding: 2px 0 2px 0;
+  border: 1px solid #dad8d8;
+}
+
+.mat-row:nth-child(even) {
+  background-color: #f1f1f1;
+}
+
+.mat-row:nth-child(odd) {
+  background-color: white;
+}
+
+// .layout-name-node {
+//   display: inline-block;
+//   overflow-wrap: break-word;
+//   word-wrap: break-word;
+
+//   width: 100%;
+//   // max-width: 800px;
+// }
+
+
+:host ::ng-deep #th_Name{
+  // width: 800px;
+  text-align : center;
+}
+
+:host ::ng-deep #th_Account ,#th_D1 , #th_D2 ,#th_D3 ,#th_D4 ,#th_D5,#th_D6 ,#th_follow_up ,#th_visit_fee{
+  min-width: 60px;
+}
+
+.mat-column-name {
+  width: 100%;
+}
+
+.mat-column-Account,
+.mat-column-D1 ,
+.mat-column-D2 ,
+.mat-column-D3 ,
+.mat-column-D4 ,
+.mat-column-D5 ,
+.mat-column-D6 ,
+.mat-column-follow_up ,
+.mat-column-visit_fee 
+{
+  text-align : center;
+}
+
+
+// .mat-row-Account{
+//   text-align: right;
+// }
+

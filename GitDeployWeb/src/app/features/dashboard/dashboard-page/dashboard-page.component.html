@@ -1,0 +1,82 @@
+<div id="listcard" class="container" fxLayout="row" fxLayoutAlign="center none">
+
+
+  <!-- <mat-label style="text-align: center;">Daily Summary</mat-label> -->
+  
+</div>
+
+<div style="height:90vh;overflow-y: scroll; ">
+        <table mat-table [dataSource]="dataSource2" style="width: 100%;" >
+          <ng-container matColumnDef="name">
+            <th id ="th_Name" mat-header-cell *matHeaderCellDef> 
+              <span [style.paddingLeft.px]="40"> Name </span>
+            </th>
+            <td mat-cell *matCellDef="let data"> 
+
+              <div style="display: flex;justify-content: flex-start;">
+              <button mat-icon-button 
+                      [style.visibility]="!data.expandable ? 'hidden' : ''"
+                      [style.marginLeft.px]="data.level * 32"
+                      (click)="treeControl.toggle(data)">
+                <mat-icon class="mat-icon-rtl-mirror">
+                  {{treeControl.isExpanded(data) ? 'expand_more' : 'chevron_right'}}
+                </mat-icon>
+              </button>
+
+              <p style="margin-top: 10px;"> {{data.name}} </p>
+              </div>
+            </td>
+          </ng-container> 
+
+          
+
+          <ng-container matColumnDef="Account">
+            <th id ="th_Account" mat-header-cell *matHeaderCellDef> Account </th>
+            <td mat-cell *matCellDef="let data"> {{data.Account}} </td>
+          </ng-container> 
+          <ng-container matColumnDef="D1">
+            <th id ="th_D1" mat-header-cell *matHeaderCellDef> D1 </th>
+            <td mat-cell *matCellDef="let data"> {{data.D1}} </td>
+          </ng-container> 
+          <ng-container matColumnDef="D2">
+            <th id ="th_D2" mat-header-cell *matHeaderCellDef> D2 </th>
+            <td mat-cell *matCellDef="let data"> {{data.D2}} </td>
+          </ng-container> 
+          <ng-container matColumnDef="D3">
+            <th id ="th_D3" mat-header-cell *matHeaderCellDef> D3 </th>
+            <td mat-cell *matCellDef="let data"> {{data.D3}} </td>
+          </ng-container> 
+          <!-- <ng-container matColumnDef="D4">
+            <th id ="th_D4" mat-header-cell *matHeaderCellDef> D4 </th>
+            <td mat-cell *matCellDef="let data"> {{data.D4}} </td>
+          </ng-container> 
+          <ng-container matColumnDef="D5">
+            <th id ="th_D5" mat-header-cell *matHeaderCellDef> D5 </th>
+            <td mat-cell *matCellDef="let data"> {{data.D5}} </td>
+          </ng-container> 
+          <ng-container matColumnDef="D6">
+            <th id ="th_D6" mat-header-cell *matHeaderCellDef> D6 </th>
+            <td mat-cell *matCellDef="let data"> {{data.D6}} </td>
+          </ng-container>  -->
+
+
+
+          <ng-container matColumnDef="follow_up">
+            <th id ="th_follow_up" mat-header-cell *matHeaderCellDef> Follow up </th>
+            <td mat-cell *matCellDef="let data"> {{data.follow_up}} </td>
+          </ng-container> 
+
+          <ng-container matColumnDef="visit_fee">
+            <th id ="th_visit_fee" mat-header-cell *matHeaderCellDef> Visit Fee </th>
+            <td mat-cell *matCellDef="let data"> {{data.visit_fee}} </td>
+          </ng-container> 
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns2;sticky: true" ></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns2;"></tr>
+        </table>
+
+ 
+  </div>
+   
+
+

@@ -1,0 +1,97 @@
+.dialog {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 550px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* label */
+.dialog label {
+  font-size: 13px;
+  // margin-bottom: 4px;
+  color: #333;
+}
+
+/* input ให้เท่ากัน */
+.dialog input  {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+
+  border: 1px solid #ccc;
+  border-radius: 4px;
+
+  box-sizing: border-box;
+}
+
+.dialog textarea  {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+
+  border: 1px solid #ccc;
+  border-radius: 4px;
+
+  box-sizing: border-box;
+}
+
+/* กัน scrollbar แปลก */
+.dialog {
+  overflow: hidden;
+}
+
+/* ปุ่ม */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.actions button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+/* ปุ่ม save ให้เด่น */
+.actions button:last-child {
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+
+/* ปุ่ม cancel */
+.actions button:first-child {
+  background: #ccc;
+  border: none;
+  border-radius: 4px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* กระจายซ้าย-ขวา */
+  gap: 40px;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap; /* 🔥 กัน text ตกบรรทัด */
+  cursor: pointer;
+}
+

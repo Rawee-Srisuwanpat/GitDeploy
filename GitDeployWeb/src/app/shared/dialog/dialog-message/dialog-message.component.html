@@ -1,0 +1,57 @@
+<div *ngIf="title && !IsdisableDismiss" class="overlay" (click)="clickOutside($event)">
+  <div #dialogElem class="box-dialog">
+    <button mat-icon-button class="close-button" [mat-dialog-close]="true">
+      <mat-icon class="close-icon" color="warn">close</mat-icon>
+    </button>
+    <div class="modal-dialog modal-confirm">
+      <div class="modal-content">
+        <div class="modal-header flex-column">
+          <div [ngClass]="{'success': title == 'Success'}" class="icon-box">
+            <i *ngIf="title !== 'Success'" class="material-icons">&#xE5CD;</i>
+            <i *ngIf="title === 'Success'" class="material-icons success">&#xE876;</i>
+          </div>
+          <h4 class="modal-title w-100">{{title}}</h4>
+          <!-- <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button> -->
+        </div>
+        <div class="modal-body mt-5">
+          <!-- <p>{{description}}</p> -->
+
+          <p>{{description}}</p>
+          <p>{{description2}}</p>
+
+          <p [innerHTML]="description3" style="text-align: justify;"></p>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <!-- <button type="button" class="btn btn-success" data-dismiss="modal">ok</button> -->
+          <button type="button" [ngClass]="{'btn-success': title == 'Success', 'btn-danger' : title != 'Success'}"
+            class="btn  btn-mt-5" (click)="onDismiss()">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="IsdisableDismiss" class="overlay">
+  <div #dialogElem class="box-dialog">
+    <div class="modal-dialog modal-confirm">
+      <div class="modal-content">
+        <div class="modal-header flex-column">
+          <div [ngClass]="{'success': title == 'Success'}" class="icon-box">
+            <i *ngIf="title !== 'Success'" class="material-icons">&#xE5CD;</i>
+            <i *ngIf="title === 'Success'" class="material-icons success">&#xE876;</i>
+          </div>
+          <h4 class="modal-title w-100">{{title}}</h4>
+          <!-- <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button> -->
+        </div>
+        <div class="modal-body mt-5">
+          <p>{{description}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- <div class="modal">
+
+</div> -->

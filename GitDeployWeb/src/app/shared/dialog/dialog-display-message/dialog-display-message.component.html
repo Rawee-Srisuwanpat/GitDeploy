@@ -1,0 +1,68 @@
+<div class="overlay">
+  <!-- <h2 mat-dialog-title>{{ title }}</h2> -->
+
+  <div class="dialog-header">
+
+  <h2 mat-dialog-title>
+    <!-- {{ data.header }} -->
+      {{ title }}
+  </h2>
+
+  <div class="toolbar">
+     <span class="diff-counter">
+    {{ currentDiffIndex+1 }} / {{ totalDiffs }}
+  </span>
+
+
+  <button (click)="prevDiff()">⬅ Prev Diff</button>
+    {{ currentDiffIndex+1 }} : {{ showLinesNumbers }}
+  <button (click)="nextDiff()">Next Diff➡</button>
+</div>
+
+  <button
+    mat-icon-button
+    class="close-button"
+    (click)="onCancel()">
+
+    <mat-icon>close</mat-icon>
+
+  </button>
+
+</div>
+
+  <mat-dialog-content class="dialog-content">
+    <!-- <div class="content">
+      {{ data.desc }}
+    </div> -->
+
+    <!-- <ngx-monaco-editor [options]="editorOptions" [(ngModel)]="data.desc">
+      </ngx-monaco-editor> -->
+
+      
+    <div *ngIf="data.isDiff  == '0'" class="editor-container">
+      <ngx-monaco-editor [options]="editorOptions" [(ngModel)]="data.desc" (onInit)="onInit1($event)">
+      </ngx-monaco-editor>
+
+    </div>
+
+    <div *ngIf="data.isDiff == '1'" class="editor-container">
+
+
+      <ngx-monaco-diff-editor  #diffEditor
+      [options]="diffOptions" 
+      [modifiedModel]="modifiedModel"
+      [originalModel]="originalModel" 
+      (onInit)="onInit($event)"></ngx-monaco-diff-editor>
+
+     
+
+
+    </div> 
+
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Close</button>
+  </mat-dialog-actions>
+</div>

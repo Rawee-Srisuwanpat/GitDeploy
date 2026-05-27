@@ -1,0 +1,28 @@
+<section [class.noshow]="mediaQuery.matches" [class.sidenav]="isExpanded">
+  <!-- <div *ngIf="showToggleMenu" class="toggle">
+    <mat-icon (click)="toggleMenu.emit(null)">
+      {{ isExpanded ? "keyboard_backspace" : "dehaze" }}
+    </mat-icon>
+  </div> -->
+
+  <mat-list class="nav" *ngFor="let route of routeLinks; let i = index" (click)="goTo(route)">
+    <a *ngIf="mediaQuery.matches" mat-list-item class="hover" [class.item-active-link]="i == activeTab - 1">
+      <mat-icon mat-list-icon [matTooltip]="!isExpanded ? route.name : null" matTooltipPosition="right">
+        {{ route.icon }}</mat-icon>
+      <p matLine>{{ route.name }}</p>
+    </a>
+
+    <label class="text-center" [class.item-active-link]="i == activeTab - 1" *ngIf="!mediaQuery.matches" mat-list-item>
+      <mat-icon mat-icon-button class="icon-black w-100">{{ route.icon }}</mat-icon>
+      <p mat-line class="mb-0 text-center">{{route.name}}</p>
+    </label>
+
+    
+
+
+  </mat-list>
+
+
+
+
+</section>

@@ -1,0 +1,230 @@
+.overlay {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.3);
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.box-dialog {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+    background-color: white;
+    // width: auto;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 7px;
+    overflow: hidden;
+    overflow-y: scroll;
+    width: 80%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.box {
+    height: 400px;
+}
+
+// .box-dialog:hover {
+//     overflow-y: scroll !important;
+// }
+
+.box-dialog::-webkit-scrollbar {
+    display: none !important;
+}
+
+.box-search-core{
+    margin: 12px 0 8px;
+}
+
+.boxul {
+    position: relative;
+    margin-top: 20px;
+}
+
+.boxul .list-item{
+    background: #fafafa;
+    border: none;
+    cursor: pointer;
+    padding: 12px 8px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.boxul .list-item:nth-child(even){
+    background: #fff;
+}
+
+.dialog::-webkit-scrollbar {
+    display: none;
+}
+.dialog {
+    -ms-overflow-style: none;
+    overflow: auto;
+}
+
+.icon {
+    min-width: 35px;
+    margin-right: 7px;
+    display: inline-block;
+}
+h6 {
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.card {
+    position: relative;
+    display: -webkit-box;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 1px solid #f0f0f0;
+    border-radius: 7px;
+    margin-top: 12px;
+}
+
+.card-header {
+    background: #1369b0 !important;
+    color: #fff !important;
+    border-radius: 7px 7px 0px 0px;
+}
+
+
+.card-body {
+    -webkit-box-flex: 1;
+    flex: 1 1 auto;
+    padding: 1.25rem;
+    min-height: 160px;
+    border-radius: 0px 0px 7px 7px;
+}
+
+.btn-ok {
+    position: relative;
+    margin-bottom: 10px;
+    margin-top: 50px;
+    left: 50%;
+    right: 50%;
+    width: 90px;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+}
+
+section {
+    display: table;
+    bottom: 0 !important;
+  }
+  
+  .example-label {
+    display: table-cell;
+    font-size: 14px;
+    margin-left: 8px;
+    min-width: 120px;
+  }
+  
+  .example-button-row {
+    display: table-cell;
+    //max-width: 600px;
+    width: 100% !important;
+  }
+  
+  .example-button-row .mat-mdc-button-base {
+    margin: 8px 8px 8px 0;
+  }
+  
+  .example-flex-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  
+  .example-button-container {
+    display: flex;
+    justify-content: center;
+    width: 120px;
+  }
+
+.box-dialog .close {
+	position: absolute;
+	top: -5px;
+	right: -2px;
+  }
+
+.box-dialog .close-button{
+    float: right;
+    top:-24px;
+    right:-24px;
+  }
+  
+.box-dialog .close-icon {
+    transition: 1s ease-in-out;
+}
+
+.box-dialog .close-icon:hover {
+    transform: rotate(180deg);
+}
+
+::ng-deep .icon-outside .close-button{
+    float: right;
+    top:-52px;
+    right:-52px;
+}
+
+::ng-deep .icon-outside .mat-dialog-container {
+    overflow: unset
+}
+
+.mat-success {
+    border: 1px #0062C7 !important;
+    background-color: #0062C7 !important;
+    color: #fff !important;
+}
+
+hr {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border: 0;
+    border-bottom: 1px dashed #ccc;
+    height: 14px;
+    width: 100%;
+}
+
+::ng-deep .mat-icon-button {
+    height: 10px !important;
+    border-radius: 0 !important;
+}
+
+.modal-header {
+    border-bottom: none;   
+    align-items: end !important;
+    //position: relative;
+}
+
+::ng-deep .mat-icon.mat-warn {
+    border: 1px #0062C7 !important;
+    color: #0062C7 !important;
+}
+
+:host ::ng-deep .mat-button-focus-overlay {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .box-dialog {
+        height: auto;
+        display: block;
+        width: 90%;
+        padding: 15px;
+    }
+}

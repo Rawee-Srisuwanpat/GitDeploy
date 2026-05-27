@@ -1,0 +1,192 @@
+<div class="container">
+
+<p-toast></p-toast>
+
+
+
+  <p-table #dt (onFilter)="handleFilter($event)" styleClass="my-table" [value]="payload" stripedRows showGridlines
+    dataKey="id" editMode="row" [scrollable]="true" scrollHeight="80vh" scrollDirection="both" [paginator]="true"
+    [rows]="5" [rowsPerPageOptions]="[5, 10, 20]" [editingRowKeys]="editingRowKeys">
+    <ng-template pTemplate="header">
+      <tr>
+
+        <th style="width: 8rem">
+          <!-- (click)="editSelectedInGroup()" -->
+
+          <div style="display:flex; gap:8px; justify-content:center; align-items:center;">
+             <p-button icon="pi pi-plus" styleClass="my-small-btn" (onClick)="addRow()" [disabled]="isDoingAction">
+          </p-button>
+
+          </div>
+
+         
+        </th>
+
+
+        <th pSortableColumn="id" style="width:60px;">
+          <div class="th-col">
+            <span>ID</span>
+          </div>
+        </th>
+        <th>
+          <div class="th-col">
+            <span>user_name</span>
+            <p-columnFilter field="user_name" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+          <div class="th-col">
+            <span>first_name</span>
+            <p-columnFilter field="first_name" matchMode="equals"></p-columnFilter>
+          </div>
+
+        </th>
+        <th>
+
+          <div class="th-col">
+            <span>last_name</span>
+            <p-columnFilter field="last_name" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+
+          <div class="th-col">
+            <span>is_active</span>
+            <p-columnFilter field="is_active" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+
+
+        <th>
+          <div class="th-col">
+            <span>Create_date</span>
+            <p-columnFilter field="create_date" matchMode="dateIs" [showMenu]="false">
+              <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+
+                <!-- (onSelect)="filter($event)" -->
+
+                <p-calendar [(ngModel)]="selectedDate" dateFormat="yy-mm-dd" (onSelect)="onDateSelected($event, filter)"
+                  placeholder="Select date">
+                </p-calendar>
+
+              </ng-template>
+            </p-columnFilter>
+          </div>
+
+
+
+
+        </th>
+        <th>
+
+          <div class="th-col">
+            <span>Create_by</span>
+            <p-columnFilter field="create_by" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+          <div class="th-col">
+            <span>Update_date</span>
+            <p-columnFilter field="update_date" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+
+          <div class="th-col">
+            <span>Update_by</span>
+            <p-columnFilter field="update_by" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-user let-editing="editing" let-ri="rowIndex">
+      <tr [pEditableRow]="user">
+        <td>
+          <div class="flex items-center justify-center gap-2" style="display:flex; gap:8px; justify-content:center; align-items:center;">
+            <button *ngIf="!editing" pButton pRipple type="button" pInitEditableRow icon="pi pi-pencil"
+              (click)="onRowEditInit(user)" text rounded severity="secondary" [disabled]="isDoingAction"></button>
+            <button *ngIf="editing" pButton pRipple type="button" pSaveEditableRow icon="pi pi-check"
+              (click)="onRowEditSave(user)" text rounded severity="secondary"></button>
+            <button *ngIf="editing" pButton pRipple type="button" pCancelEditableRow icon="pi pi-times"
+              (click)="onRowEditCancel(user, ri)" text rounded severity="secondary"></button>
+          </div>
+        </td>
+        <td style="width: 20px;">
+           <div *ngIf="!user.isNew">
+          {{ user.id }}
+          </div>
+        </td>
+        <td style="min-width: 300px;">
+
+          <input *ngIf="user.isNew" pInputText [(ngModel)]="user.user_name" />
+
+          <div *ngIf="!user.isNew">
+          {{ user.user_name }}
+          </div>
+
+        </td>
+        <td style="min-width: 200px;">
+          <!-- {{ user.status }} -->
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="user.first_name" />
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{ user.first_name }}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td style="min-width: 300px;">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="user.last_name" />
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{ user.last_name }}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td style="min-width: 150px;">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="user.is_active" />
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{ user.is_active }}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td style="min-width: 150px;">{{ user.create_date }}</td>
+        <td style="min-width: 150px;">{{ user.create_by }}</td>
+        <td style="min-width: 150px;">{{ user.update_date }}</td>
+        <td style="min-width: 150px;">{{ user.update_by }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+<p-blockUI [blocked]="blocked">
+
+  <div class="card">
+    <h2>Loading</h2>
+
+    <p>
+      ข้อมูลกำลังถูกประมวลผล กรุณารอสักครู่...
+    </p>
+
+    <p-progressBar mode="indeterminate" [style]="{ height: '6px' }"></p-progressBar>
+  </div>
+
+</p-blockUI>
+
+</div>
+
+<!-- <div style="height:500px">
+  <ngx-monaco-diff-editor
+    [options]="diffOptions"
+    [originalModel]="originalModel"
+    [modifiedModel]="modifiedModel">
+  </ngx-monaco-diff-editor>
+</div> -->

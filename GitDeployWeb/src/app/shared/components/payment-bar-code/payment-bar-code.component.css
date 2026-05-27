@@ -1,0 +1,156 @@
+/* @font-face {
+    font-family: 'Code128';
+    src:  url('../../../../assets/fonts/code128.woff') format('woff');
+  } */
+
+.content-break {
+    box-shadow: 0 1px 0 0 rgb(206, 196, 196) !important;
+}
+
+
+
+.mat-card {
+    padding: 0 !important;
+}
+
+.item {
+    width: 100%;
+    padding: 20px !important;
+}
+
+.d-col {
+    width: 50%;
+}
+
+.text-content {
+    color: #001850 !important;
+}
+
+.unselectable {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* color: #cc0000; */
+}
+
+.text-Required {
+    color :darkgray;
+}
+
+.text-normal {
+    color :black;
+}
+.text-red {
+    color: red;
+}
+
+input {
+    border: none;
+}
+
+input:focus {
+    outline: none;
+    
+}
+
+textarea {
+    border: none;
+    width: 100%;
+}
+
+textarea:focus {
+    outline: none;
+    
+}
+::placeholder{
+    color: darkgray;
+    opacity: 1; /* Firefox */
+}
+::-ms-input-placeholder { /* Edge 12-18 */
+    color: darkgray;
+  }
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+
+
+
+    .hideBarCode {
+        display: none;
+    }
+
+
+  .small {
+     zoom: 50%; 
+    width:100%;
+  }
+  .ro {
+    /* transform: rotate(90deg); */
+
+    overflow: auto !important;;
+  }
+
+
+  .barCode-position {
+
+    margin-left: 36%;
+  }
+
+  .barCode-position-text {
+
+    /*text-align: center;*/
+  }
+
+@media only screen and (max-width: 600px)  {
+    .item {
+        word-wrap: break-word !important;
+        white-space: normal;
+    }
+
+    .barCode-position {
+
+        margin-left: 9%;
+      }
+
+      .barCode-position-text {
+        margin-left: 10%;
+    }
+    
+}
+
+@media only screen and (min-width: 600px) {
+
+    .barCode-position {
+
+        margin-left: 25%;
+    }
+
+    .barCode-position-text {
+        margin-left: 10%;
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    .barCode-position {
+
+        margin-left: 41%;
+    }
+}
+
+@media only screen and (min-width: 1200px) {
+    .barCode-position-text {
+        margin-left: 5%;
+    }
+}

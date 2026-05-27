@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "http://128.1.5.162:444",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

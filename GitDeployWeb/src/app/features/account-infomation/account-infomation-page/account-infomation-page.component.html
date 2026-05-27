@@ -1,0 +1,120 @@
+<div fxLayout="row">
+  <div fxFlex="100%" class="navbar-container" [class.example-is-mobile]="mobileQuery.matches">
+    <mat-sidenav-container class="navbar-sidenav-container" (backdropClick)="closebackdrop()" >
+
+      <!-- style="padding-top: 31px;" -->
+      <mat-sidenav class="nav-black" [opened]="!mobileQuery.matches" [mode]="mobileQuery.matches ? 'over' : 'side'"
+        [fixedInViewport]="true" fixedTopGap="56" class="sidenav" opened="{{ isExpanded }}"  [ngStyle]="{ 'padding-top' : systemCloseService.get_IsRemindBefore_SystemClose() ? '31px;'  :  '0px;' }"> 
+        <!-- disableClose -->
+        <app-side-nav (toggleMenu)="toggleMenu()" (naviGate)="tabNavigate($event)" [isExpanded]="isExpanded"
+          [showToggleMenu]="mobileQuery?.matches" [mediaQuery]="mobileQuery" [activeTab]="tabActive"></app-side-nav>
+      </mat-sidenav>
+
+      <mat-sidenav-content [class.NavMobile]="!mobileQuery?.matches">
+        <div class="draggable-tabs"
+         (mousedown)="startDrag($event)"
+     (mousemove)="onDrag($event)"
+     (mouseup)="stopDrag()"
+     (mouseleave)="stopDrag()"> 
+
+
+          <mat-tab-group mat-stretch-tabs class="example-stretched-tabs mat-elevation-z4"  animationDuration="100ms"
+            (selectedTabChange)="tabChanged($event)" *ngIf="tabActive == 1">
+
+            <mat-tab label="Customer Details">
+              <app-customer-detail *ngIf="(page$ | async) == 0"
+                [items]="accountInfoData?.data?.fields"></app-customer-detail>
+            </mat-tab>
+
+            <mat-tab label="Analyze">
+              <app-analyze *ngIf="(page$ | async) == 1"
+                [items]="accountInfoData?.data?.fields"></app-analyze>
+            </mat-tab>
+
+
+            <mat-tab label="Account Summary">
+              <app-accoout-summary *ngIf="(page$ | async) == 2"
+                [items]="accountInfoData?.data?.fields"></app-accoout-summary>
+            </mat-tab>
+            <mat-tab label="Address Details">
+              <app-address-detail *ngIf="(page$ | async) == 3"
+                [items]="accountInfoData?.data?.grids"></app-address-detail>
+            </mat-tab>
+            <mat-tab label="Collection Address Details">
+              <app-collection-address-detail *ngIf="(page$ | async) == 4"
+                [items]="accountInfoData?.data?.grids"></app-collection-address-detail>
+            </mat-tab>
+            <mat-tab label="Follow-Up History">
+              <app-follow-up-history *ngIf="(page$ | async) == 5"
+                [items]="accountInfoData?.data?.grids"
+                [fields] = "accountInfoData?.data?.fields"></app-follow-up-history>
+            </mat-tab>
+            <!-- Billing/Invoice Details -->
+            <mat-tab label="Payment">
+              <app-billing-invoice-detail *ngIf="(page$ | async) == 6"
+                [items]="accountInfoData?.data?.receives"></app-billing-invoice-detail>
+            </mat-tab>
+
+            <mat-tab label="Interest Calculation">
+              <app-payment-history *ngIf="(page$ | async) == 7"
+                [items]="accountInfoData"></app-payment-history>
+            </mat-tab>
+
+
+          </mat-tab-group>
+
+          <mat-tab-group *ngIf="tabActive == 2" dynamicHeight id="tab-group" animationDuration="100ms" >
+            <mat-tab label="Followup Details">
+              <app-follow-up-detail *ngIf="(page$ | async) == 7" [items]="accountInfoData"
+                (reloadData)="refreshData()"></app-follow-up-detail>
+            </mat-tab>
+          </mat-tab-group>
+
+          <mat-tab-group *ngIf="tabActive == 3" dynamicHeight id="tab-group" animationDuration="100ms">
+            <mat-tab label="Followup">
+              <app-followup *ngIf="(page$ | async) == 8" [items]="accountInfoData"
+                (reloadData)="refreshData()"></app-followup>
+            </mat-tab>
+          </mat-tab-group>
+
+          <mat-tab-group *ngIf="tabActive == 4" dynamicHeight id="tab-group" animationDuration="100ms">
+            <mat-tab label="Docushare">
+              <app-docushare *ngIf="(page$ | async) == 9" [items]="accountInfoData"
+                (reloadData)="refreshData()"></app-docushare>
+            </mat-tab>
+
+            <mat-tab label="Image">
+              <app-docushare-image *ngIf="(page$ | async) == 9" [items]="accountInfoData"
+                (reloadData)="refreshData()"></app-docushare-image>
+            </mat-tab> 
+
+          </mat-tab-group>
+
+          <mat-tab-group (selectedTabChange)="tabChanged($event)" *ngIf="tabActive == 5" dynamicHeight id="tab-group" animationDuration="100ms">
+
+            
+            <mat-tab label="Payment QR Code">
+              <app-payment-qr-code *ngIf="(page$ | async) == 10" [items]="accountInfoData"
+                ></app-payment-qr-code>
+            </mat-tab> 
+
+
+            <mat-tab label="Payment Bar Code">
+              <app-payment-bar-code *ngIf="(page$ | async) == 11" [items]="accountInfoData"
+                ></app-payment-bar-code>
+            </mat-tab>
+
+
+            
+
+           
+
+          </mat-tab-group>
+
+
+
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+mat-card {
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.2) !important;
+    background: rgb(4,72,78) !important;
+    background: linear-gradient(90deg, rgba(4,72,78,1) 0%, rgba(11,125,121,1) 35%, rgba(19,148,175,1) 100%) !important;
+}
+
+mat-card-content {
+    color:rgb(255, 255, 255) !important;
+}
+
+.home-card {
+    margin-bottom: 8px;
+}
+
+.mat-card-actions, .mat-card-subtitle, .mat-card-content {
+    margin-bottom: 0px !important;
+}
+
+.flex-container {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100%;
+    height: 50px;
+}
+
+.flex-icon {
+    width: 15% !important;
+}
+
+.flex-content {
+    width: 70% !important;
+}
+
+.line {
+    padding-left: 15px;
+    border-left: solid 1px rgb(255, 255, 255);
+    height: 100%;
+}
+
+.mat-card {
+    padding: 10px 16px 10px 16px !important;
+}
+
+.mt5 {
+    margin-top: 5px
+}

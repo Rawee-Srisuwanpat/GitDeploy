@@ -1,0 +1,198 @@
+<div class="container container-sm" fxLayout="row" fxLayoutAlign="center none">
+    <div fxFlex="95%" class="menu-vertical">
+        <mat-card class="mb-3">
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red">*</span> Action</div>
+                    <div class="d-col unselectable" (click)="onShowDialog(actionValue.key,actionValue.value,'action')">
+                        <p [class] ="actionValue.value == 'Required' ? 'text-Required' : 'text-normal' ">
+                            {{  actionValue.value == 'Required' ? actionValue.value : actionValue.key +' | ' + actionValue.value}}
+                        </p> 
+                    </div>
+                </div>
+            </mat-card-content>
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red">*</span> Result</div>
+                    <div class="d-col unselectable" (click)="onShowDialog(resultValue.key,resultValue.value,'result')">
+                        <p [class] ="resultValue.value == 'Required' ? 'text-Required' : 'text-normal' ">
+                            {{ resultValue.value == 'Required' ? resultValue.value : resultValue.key +' | ' +  resultValue.value }}
+                        </p>
+                    </div>
+                </div>
+
+            <div *ngIf="isShow_Promise_to_pay">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red">*</span> PTP Amount</div>
+                    <div class="d-col unselectable">
+                        <p [class] ="Promise_Amount == 'Required' ? 'text-Required' : 'text-normal' ">
+                            <input
+                            type="text"
+                            inputmode="numeric"
+                            pattern="[0-9\s]{10}"
+                            maxlength="10"
+                            placeholder="Required"
+                            [(ngModel)]="Promise_Amount"
+                            />
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red">*</span> PTP Date</div>
+                    <div class="d-col unselectable" (click)="onShowDialog('9',Promise_Date.value,'promise_date')">
+                        <p [class] ="Promise_Date.value == 'Required' ? 'text-Required' : 'text-normal' ">
+                            {{Promise_Date.value}}
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            </mat-card-content>
+
+
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red">*</span>Remarks</div>
+                    <div class="d-col unselectable">
+                        <!-- <p [class] ="Remarks == 'Optional' ? 'text-Required' : 'text-normal' "> -->
+                            <!-- <input type="text" maxlength="50" placeholder="Optional" [(ngModel)]="Remarks" /> -->
+
+                            <!-- <mat-form-field floatLabel='never' style="width: 100%;">
+                        </mat-form-field> -->
+
+                        <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="5" cdkAutosizeMaxRows="5"
+                        placeholder="Required" [(ngModel)]="Remarks" maxlength="1000"></textarea>
+
+                      
+                        <!-- </p> -->
+                    </div>
+                </div>
+            </mat-card-content>
+
+
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable">Contact Number</div>
+                    <div class="d-col unselectable">
+                        <p [class] ="ContactNumber == 'Optional' ? 'text-Required' : 'text-normal' ">
+                            <!-- <input type="tel" maxlength="10" placeholder="Optional"> -->
+
+                            <input
+                            type="text"
+                            inputmode="numeric"
+                            pattern="[0-9\s]{10}"
+                            maxlength="10"
+                            placeholder="Optional"
+                            [(ngModel)]="ContactNumber"
+                            />
+
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+
+
+          
+
+
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red">*</span> Mode of Contact</div>
+                    <div class="d-col unselectable" (click)="onShowDialog(ModeOfContact.key,ModeOfContact.value,'ModeOfContact')">
+                        <p [class] ="ModeOfContact.value == 'Required' ? 'text-Required' : 'text-normal' ">
+                            {{ ModeOfContact.value == 'Required'  ? ModeOfContact.value : ModeOfContact.key +' | ' +  ModeOfContact.value }}
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red">*</span> Place of Contact</div>
+                    <div class="d-col unselectable" (click)="onShowDialog(PlaceOfContact.key,PlaceOfContact.value,'PlaceOfContact')">
+                        <p [class] ="PlaceOfContact.value == 'Required' ? 'text-Required' : 'text-normal' ">
+                            {{ PlaceOfContact.value == 'Required' ? PlaceOfContact.value : PlaceOfContact.key +' | ' +  PlaceOfContact.value }}
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+
+
+           
+            
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red">*</span> Party Contacted</div>
+                    <div class="d-col unselectable" (click)="onShowDialog(PartyContacted.key,PartyContacted.value,'PartyContacted')">
+                        <p [class] ="PartyContacted.value == 'Required' ? 'text-Required' : 'text-normal' ">
+                            {{ PartyContacted.value == 'Required' ? PartyContacted.value : PartyContacted.key +' | ' +  PartyContacted.value }}
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span class="text-red"></span> Delinquency Reason</div>
+                    <div class="d-col unselectable" (click)="onShowDialog(Delinquency_Reason.key,Delinquency_Reason.value,'Delinquency_Reason')">
+                        <p [class] ="Delinquency_Reason.value == 'Optional' ? 'text-Required' : 'text-normal' ">
+                            {{ Delinquency_Reason.value == 'Optional' ? Delinquency_Reason.value : Delinquency_Reason.key +' | ' +  Delinquency_Reason.value  }}
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+
+           
+
+
+         
+        </mat-card>
+
+        <mat-card class="mb-3">
+           
+
+
+           
+
+
+           
+        </mat-card>
+
+        <mat-card>
+
+            <mat-card-content class="content-break">
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span *ngIf="nextActionValue.value == 'Required' " class="text-red">*</span> Next Action</div>
+                    <div class="d-col unselectable" (click)="onShowDialog(nextActionValue.key,nextActionValue.value,'next_action')">
+                        <p [class] ="nextActionValue.value == 'Optional'  || nextActionValue.value == 'Required' ? 'text-Required' : 'text-normal' ">
+                            {{ nextActionValue.value == 'Optional'  || nextActionValue.value == 'Required' ? nextActionValue.value : nextActionValue.key +' | ' +  nextActionValue.value }}
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+
+            <mat-card-content>
+                <div class="d-flex item">
+                    <div class="d-col text-content unselectable"><span *ngIf="nextActionDateValue.value == 'Required' " class="text-red">*</span>  Next Action Date</div>
+                    <div class="d-col unselectable" (click)="onShowDialog('4',nextActionDateValue.value,'next_action_date')">
+                        <p [class] ="nextActionDateValue.value == 'Optional' || nextActionDateValue.value == 'Required' ? 'text-Required' : 'text-normal' ">
+                            {{nextActionDateValue.value}}
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+
+            
+          
+
+            <mat-card-content>
+                <div class="d-flex justify-content-center align-items-center pb-3" style="margin-top: 4%;">
+                  <button class="btn btn-primary btn-upload" (click)="onSaveData()"> Save </button>
+                </div>
+              </mat-card-content>
+          
+          
+        </mat-card>
+    </div>
+</div>

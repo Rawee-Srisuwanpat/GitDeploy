@@ -1,0 +1,52 @@
+<div class="overlay" >
+  <div class="dialog">
+
+    <h3>{{title}}</h3>
+
+  <div class="form-row">
+
+  <!-- Status -->
+  <div class="group">
+    <label class="item">
+      <input type="radio" name="mode_status_dialog" value="active"
+        [(ngModel)]="mode_status_dialog"
+        (change)="onModeChange($event)" />
+      <span>Active</span>
+    </label>
+
+    <label class="item">
+      <input type="radio" name="mode_status_dialog" value="inActive"
+        [(ngModel)]="mode_status_dialog"
+        (change)="onModeChange($event)" />
+      <span>InActive</span>
+    </label>
+  </div>
+
+  <!-- Run Mode -->
+  <div class="group">
+    <label class="item">
+      <input type="radio" name="mode_RunOneTime_dialog" value="oneTime"
+        [(ngModel)]="mode_RunOneTime_dialog"
+        (change)="onModeChange($event)"
+        [disabled]="isModeDisable" />
+      <span>Run One Time</span>
+    </label>
+
+    <label class="item">
+      <input type="radio" name="mode_RunOneTime_dialog" value="multiTime"
+        [(ngModel)]="mode_RunOneTime_dialog"
+        (change)="onModeChange($event)"
+        [disabled]="isModeDisable" />
+      <span>Run Multi Times</span>
+    </label>
+  </div>
+
+</div>
+
+    <div class="actions">
+      <button (click)="onCancel()">Cancel</button>
+      <button (click)="onSave()">Save</button>
+    </div>
+
+  </div>
+</div>

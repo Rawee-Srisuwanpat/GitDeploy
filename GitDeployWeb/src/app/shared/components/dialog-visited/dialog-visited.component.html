@@ -1,0 +1,140 @@
+<div class="container container-sm" fxLayout="row" fxLayoutAlign="center none">
+
+
+
+
+
+
+
+    <div class="dialog-header">
+        <button class="close-btn" (click)="onCloseDialog()">×</button>
+    </div>
+
+
+    <div class="row">
+        <div class="col">
+            <mat-card class="mb-3">
+                <mat-card-content class="content-break">
+                    <div class="d-flex item">
+                        <div class="d-col text-content unselectable"> Contract No.</div>
+                        <div class="d-col unselectable">
+                            <p>
+                                {{dataList.contractNo}}
+                            </p>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+                <mat-card-content class="content-break">
+                    <div class="d-flex item">
+                        <div class="d-col text-content unselectable"> Contract Name.</div>
+                        <div class="d-col unselectable">
+                            <p>
+                                {{dataList.contractName}}
+                            </p>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+                <mat-card-content class="content-break">
+                    <div class="d-flex item">
+                        <div class="d-col text-content unselectable"> Contract Date.</div>
+                        <div class="d-col unselectable">
+                            <p>
+                                {{dataList.contractDate}}
+                            </p>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+                <mat-card-content class="content-break">
+                    <div class="d-flex item">
+                        <div class="d-col text-content unselectable"> Action.</div>
+                        <div class="d-col unselectable">
+                            <p>
+                                {{"VS : Visit Fee"}}
+                            </p>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+                <mat-card-content class="content-break">
+                    <div class="d-flex item">
+                        <div class="d-col text-content unselectable"> Result.</div>
+                        <div class="d-col unselectable">
+                            <p>
+                                EVID : Evident
+                            </p>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+                <mat-card-content class="content-break">
+                    <div class="d-flex item">
+                        <div class="d-col text-content unselectable"> Remarks.</div>
+                        <div class="d-col unselectable">
+                            <p>
+                                {{dataList.Remarks}}
+                            </p>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+
+                <mat-card-content>
+                    <div class="d-flex ">
+                        <div class="input-group">
+                            <div class="has-float-label text-content label-b-subject-img">
+                                <label>อัปโหลดรูปภาพ</label>
+                            </div>
+
+
+                            <div class="block-image">
+                                <div *ngFor="let Img of images; let i = index" class="block-img1">
+                                    <img id="{{'img' + i}}" class="bg-img img-fluid"
+                                        [src]="Img?.preview || landscapeImg" (click)="ImgEvent(i)" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-card-content>
+
+            </mat-card>
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+    <div class="row">
+        <div class="col">
+            <mat-card class="mb-3">
+                <mat-card-content>
+
+                    <div class="container-fluid py-3 h-100">
+                        <div id="map" class="mapview" style="width:100%; height: 350px;"></div>
+
+                    </div>
+                </mat-card-content>
+
+            </mat-card>
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+</div>

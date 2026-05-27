@@ -1,0 +1,55 @@
+<div class="overlay">
+  <div class="dialog">
+
+    <h3>{{title}}</h3>
+
+    <div class="form-row">
+
+      <!-- Status -->
+      <div class="group">
+        <label class="item">
+          <!-- <p-autoComplete [(ngModel)]="valueDropdownGroupName" [dropdown]="true" 
+        [suggestions]="itemsDropdownGroupName"
+        (onSelect)="onSelectGroupName($event)"
+        (completeMethod)="searchGroupName($event)"
+         field="group_name"> 
+      </p-autoComplete> -->
+
+          <span>Field name</span>
+          <input type="text" name="mode_status_dialog" value="" />
+        </label>
+
+      </div>
+
+
+
+
+
+    </div>
+    <div class="form-row">
+
+      <!-- Status -->
+      <div class="group">
+        <label class="item">
+          <span> Old value  </span>
+          <!-- <input type="text" name="mode_status_dialog" value="" disabled /> -->
+          <textarea id="w3review" name="w3review" rows="4" cols="50" disabled></textarea>
+        </label>
+
+        <label class="item">
+          <span>New value</span>
+           <textarea id="w3review" name="w3review" rows="4" cols="50" ></textarea>
+        </label>
+
+
+      </div>
+    </div>
+
+
+    <div class="actions">
+      <button (click)="onCancel()">Cancel</button>
+      <button (click)="onSave()">Save</button>
+    </div>
+
+  </div>
+</div>

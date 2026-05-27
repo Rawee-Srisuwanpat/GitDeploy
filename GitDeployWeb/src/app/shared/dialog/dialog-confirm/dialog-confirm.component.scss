@@ -1,0 +1,166 @@
+.overlay {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.3);
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.box-dialog {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+    background-color: white;
+    // width: auto;
+    // height: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 7px;
+    overflow: hidden;
+    //overflow-y: scroll;
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.modal-confirm {    
+	color: #636363;
+	width: auto;
+  }
+  .modal-confirm .modal-content {
+	padding: 20px;
+	border-radius: 5px;
+	border: none;
+	text-align: center;
+	font-size: 14px;
+	height: 100%;
+  }
+  .modal-confirm h4 {
+	text-align: center;
+	font-size: 26px;
+	margin: 30px 0 -10px;
+  }
+
+  .modal-confirm .modal-body {
+	color: #999;
+  }
+  .modal-confirm .modal-footer {
+	border: none;
+	text-align: center;   
+	border-radius: 5px;
+	font-size: 13px;
+	padding: 10px 15px 25px;
+  }
+  .modal-confirm .modal-footer a {
+	color: #999;
+  }   
+  .modal-confirm .icon-box {
+	width: 80px;
+	height: 80px;
+	margin: 0 auto;
+	border-radius: 50%;
+	z-index: 9;
+	text-align: center;
+	border: 3px solid #82ce34;
+  }
+  .modal-confirm .icon-box i {
+	color: #82ce34;
+	font-size: 46px;
+	display: inline-block;
+	margin-top: 13px;
+  }
+  .modal-confirm .btn, .modal-confirm .btn:active {
+	color: #fff;
+	border-radius: 4px;
+	background: #60c7c1;
+	text-decoration: none;
+	transition: all 0.4s;
+	line-height: normal;
+	min-width: 120px;
+	border: none;
+	min-height: 40px;
+	border-radius: 3px;
+	margin: 0 5px;
+  }
+  .modal-confirm .btn-secondary {
+	background: #c1c1c1;
+  }
+  .modal-confirm .btn-secondary:hover, .modal-confirm .btn-secondary:focus {
+	background: #a8a8a8;
+  }
+  .modal-confirm .btn-danger {
+	background: #f15e5e;
+  }
+  .modal-confirm .btn-danger:hover, .modal-confirm .btn-danger:focus {
+	background: #ee3535;
+  }
+  .trigger-btn {
+	display: inline-block;
+	margin: 100px auto;
+  }
+  
+  .modal-confirm .close {
+    position: absolute;
+    top: -5px;
+    right: -2px;
+  }
+  
+  .box-dialog .close-button{
+      // float: right;
+      // top:-24px;
+      // right:-24px;
+      text-align: end;
+      width: 100%;
+      padding-bottom: 1.5rem;
+    }
+    
+  .box-dialog .close-icon {
+      transition: 1s ease-in-out;
+  }
+  
+  .box-dialog .close-icon:hover {
+      transform: rotate(180deg);
+  }
+  
+  ::ng-deep .icon-outside .close-button{
+      float: right;
+      top:-52px;
+      right:-52px;
+  }
+  
+  ::ng-deep .icon-outside .mat-dialog-container {
+      overflow: unset
+  }
+
+  app-dailog-list-item {
+    ::ng-deep .mat-icon-button {
+      height: 10px !important;
+      border-radius: 0 !important;
+    }
+  }
+
+
+.modal-header {
+    border-bottom: none;   
+    align-items: end !important;
+}
+
+::ng-deep .mat-icon.mat-warn {
+    border: 1px #82ce34 !important;
+    color: #82ce34 !important;
+}
+
+:host ::ng-deep .mat-button-focus-overlay {
+    display: none !important;
+}
+
+  @media (max-width: 480px) {
+    .btn-mt-5 {
+      margin-top: 2rem !important;
+    }
+  }

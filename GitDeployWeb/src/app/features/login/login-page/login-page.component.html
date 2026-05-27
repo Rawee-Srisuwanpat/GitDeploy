@@ -1,0 +1,33 @@
+<div class="login-page-container">
+  <div class="login-card">
+    <div class="pic-logo">
+      <img src="../../../../assets/images/logo2.png" alt="Company logo">
+    </div>
+
+    <div class="login-header">
+      <div class="headerText-new">Git Deploy System</div>
+    </div>
+
+    <form class="login-form" (ngSubmit)="onClickLogin(user.value, password.value)" autocomplete="off">
+      <div class="input-block local-forms">
+        <label for="loginUser">User Name <span class="login-danger">*</span></label>
+        <input id="loginUser" #user class="form-control" placeholder="รหัสผู้ใช้งาน" type="text" autocomplete="username" (keyup.enter)="onClickLogin(user.value, password.value)">
+      </div>
+
+      <div class="input-block local-forms">
+        <label for="loginPassword">Password <span class="login-danger">*</span></label>
+        <input id="loginPassword" #password class="form-control" placeholder="รหัสผ่านผู้ใช้งาน" type="password" autocomplete="current-password" (keyup.enter)="onClickLogin(user.value, password.value)">
+      </div>
+
+      <button type="button" class="btn btn-primary login-submit" (click)="onClickLogin(user.value, password.value)">Login</button>
+    </form>
+
+    <div class="version-text">
+      <span>V 1.1.0</span>
+      <br>
+      <span>© Summit Capital Leasing Company Limited</span>
+    </div>
+  </div>
+</div>
+
+

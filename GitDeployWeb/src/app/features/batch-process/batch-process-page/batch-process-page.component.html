@@ -1,0 +1,274 @@
+<div class="container">
+
+  <!-- 🔹 Column 0: Result -->
+  <div class="col result">
+    <div class="action-buttons">
+      <h3>Setting Group</h3>
+      <button mat-icon-button (click)="openDialog()">
+        <mat-icon style="color: green;">add</mat-icon>
+      </button>
+
+      <button mat-icon-button (click)="removeDbConfig()">
+        <mat-icon style="color: red;">remove</mat-icon>
+      </button>
+
+      <button mat-icon-button (click)="editDbConfig()">
+        <mat-icon style="color: green;">edit</mat-icon>
+      </button>
+    </div>
+
+    <div>
+      <label style="margin-right: 62px;">Group :</label>
+
+      <p-autoComplete [(ngModel)]="valueDropdownGroupName" [dropdown]="true" 
+        [suggestions]="itemsDropdownGroupName"
+        (onSelect)="onSelectGroupName($event)"
+        (completeMethod)="searchGroupName($event)"
+         field="group_name"> 
+      </p-autoComplete>
+
+      <!-- <p-button label="New" (click)="addGroup()" styleClass="my-small-btn">
+      </p-button> -->
+
+      <p-button label="Save Group" (click)="saveGroup()" styleClass="my-small-btn">
+    </p-button>
+    </div>
+
+
+    <div style="margin-top: 10px;margin-bottom: 10px;">
+
+      <label>
+        <input type="radio" name="mode_status" value="active" [(ngModel)]="mode_status" (change)="onModeChange($event)" />
+        Active
+      </label>
+
+      <label>
+        <input type="radio" name="mode_status" value="inActive" [(ngModel)]="mode_status" (change)="onModeChange($event)"/>
+        InActive
+      </label>
+
+
+
+      <label>
+        <input type="radio" name="mode_RunOneTime" value="oneTime" [(ngModel)]="mode_RunOneTime" (change)="onModeChange($event)" [disabled]="isModeDisable" />
+        Run One Time
+      </label>
+
+      <label>
+        <input type="radio" name="mode_RunOneTime" value="multiTime" [(ngModel)]="mode_RunOneTime" (change)="onModeChange($event)" [disabled]="isModeDisable"/>
+        Run Multi Times
+      </label>
+
+    </div>
+
+    <div>
+       <!-- [draggableNodes]="true" [droppableNodes]="true" -->
+      <p-tree [value]="filesTreeGroup" class="w-full md:w-[30rem]" selectionMode="single" [contextMenu]="menu"
+        [(selection)]="selectedGroupNodes" 
+       
+        (onNodeContextMenuSelect)="onRightClick($event)">
+      </p-tree>
+      <p-contextMenu #menu [model]="items"></p-contextMenu>
+    </div>
+
+    
+
+
+
+  </div>
+
+
+  <!-- 🔹 Column 1: Files -->
+  <div class="col files">
+    <h3>Files in Git Server Batch</h3>
+    <div>
+      <label style="margin-right: 62px;">
+        Branch Name :
+      </label>
+
+      <p-autoComplete [(ngModel)]="valueDropdownBranchName" [dropdown]="true" [suggestions]="itemsDropdown"
+        (completeMethod)="search($event)"> </p-autoComplete>
+
+      <p-button label="Fetch" (onClick)="fetchFileData()" styleClass="my-small-btn">
+      </p-button>
+    </div>
+
+    <div style="margin-top: 10px;margin-bottom: 10px;">
+      <label>
+        <input type="radio" name="mode" value="all" [(ngModel)]="mode" />
+        All
+      </label>
+
+      <label>
+        <input type="radio" name="mode" value="diff" [(ngModel)]="mode" />
+        Compare with
+      </label>
+
+      <p-autoComplete [(ngModel)]="valueDropdownTarget" [dropdown]="true" [suggestions]="itemsDropdownTarget"
+        (completeMethod)="searchTarget($event)"> </p-autoComplete>
+
+
+
+    </div>
+
+    <div style="margin-top: 10px;margin-bottom: 10px;">
+      <p-button icon="pi pi-plus" label="Expand all" (click)="expandAll()" styleClass="my-small-btn"></p-button>
+      <p-button icon="pi pi-minus" label="Collapse all" (click)="collapseAll()" styleClass="my-small-btn"></p-button>
+      <p-button label="Add to Group" (click)="addSelectedToGroup()" styleClass="my-small-btn"></p-button>
+
+    </div>
+
+
+    <p-tree [value]="filesTree" [filter]="true" filterPlaceholder="Enter filter text" class="w-full md:w-[30rem]"
+      [(selection)]="selectedFiles" selectionMode="checkbox" [draggableNodes]="true" [droppableNodes]="false">
+    </p-tree>
+
+  </div>
+
+
+
+
+
+
+
+</div>
+
+<!-- <div style="
+  white-space: pre-line;
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #ccc;
+  padding: 8px;
+">
+  {{ signalRText }}
+</div> -->
+
+<div class="page-container">
+  <p-table #dt (onFilter)="handleFilter($event)" styleClass="my-table" 
+  [value]="allItemsGroupDetail" stripedRows showGridlines 
+  [paginator]="true" [rows]="5" [rowsPerPageOptions]="[5, 10, 20]"
+    [scrollable]="true" scrollHeight="flex"
+    [(selection)]="selectedItemsDetail">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 10rem">
+           <p-button icon="pi pi-pencil" (click)="editSelectedInGroup()" styleClass="my-small-btn">
+          </p-button>
+          <p-button icon="pi pi-trash" (click)="deleteSelectedInGroup()" styleClass="my-small-btn">
+          </p-button>
+        </th>
+        <th pSortableColumn="id" style="width: 50px;">
+          <div class="th-col">
+            <span>ID</span>
+          </div>
+        </th>
+        <th>
+          <div class="th-col">
+            <span>Group Name</span>
+            <p-columnFilter field="group_name" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+          <div class="th-col">
+            <span>Branch Name</span>
+            <p-columnFilter field="branch_name" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+          <div class="th-col">
+            <span>File name</span>
+            <p-columnFilter field="file_name" matchMode="equals"></p-columnFilter>
+          </div>
+
+        </th>
+
+        <th>
+
+          <div class="th-col">
+            <span>Is Active</span>
+            <p-columnFilter field="is_active" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+
+          <div class="th-col">
+            <span>Is Run One Time</span>
+            <p-columnFilter field="is_one_time" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        
+
+        <th>
+          <div class="th-col">
+            <span>Create_date</span>
+            <p-columnFilter field="create_date" matchMode="dateIs" [showMenu]="false">
+              <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+
+                <p-calendar [(ngModel)]="selectedCreateDate"  appendTo="body"
+                dateFormat="yy-mm-dd" (onSelect)="onDateSelected($event, filter)"
+                  placeholder="Select date">
+                </p-calendar>
+
+              </ng-template>
+            </p-columnFilter>
+          </div>
+
+
+
+
+        </th>
+        <th>
+
+          <div class="th-col">
+            <span>Create_by</span>
+            <p-columnFilter field="create_by" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+          <div class="th-col">
+            <span>Update_date</span>
+            <p-columnFilter field="update_date" matchMode="dateIs" [showMenu]="false">
+              <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                <p-calendar [(ngModel)]="selectedUpdateDate"  appendTo="body"
+                dateFormat="yy-mm-dd" (onSelect)="onDateSelected($event, filter)"
+                  placeholder="Select date">
+                </p-calendar>
+
+              </ng-template>
+            </p-columnFilter>
+          </div>
+        </th>
+        <th>
+
+          <div class="th-col">
+            <span>Update_by</span>
+            <p-columnFilter field="update_by" matchMode="equals"></p-columnFilter>
+          </div>
+        </th>
+
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        <td>
+         <p-tableCheckbox [value]="row"></p-tableCheckbox>
+        </td>
+        <td style="min-width: 50px;">{{ row.id }}</td>
+        <td style="min-width: 150px;">{{ row.group_name }}</td>
+        <td style="min-width: 150px;">{{ row.branch_name }}</td>
+        <td style="min-width: 200px;max-width: 200px;"> <div class="file-col">
+    {{ row.file_name }}
+  </div></td>
+        <td style="min-width: 50px;">{{ row.is_active }}</td>
+        <td style="min-width: 50px;">{{ row.is_one_time }}</td>
+        <td style="min-width: 150px;">{{ row.create_date }}</td>
+        <td style="min-width: 150px;">{{ row.create_by }}</td>
+        <td style="min-width: 150px;">{{ row.update_date }}</td>
+        <td style="min-width: 150px;">{{ row.update_by }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+</div>

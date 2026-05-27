@@ -1,0 +1,76 @@
+
+
+  <mat-sidenav-container class="navbar-sidenav-container" style="height: 100vh;">
+    <!-- Sidebar -->
+    <mat-sidenav mode="side" [(opened)]="visible">
+      <h3>Menu</h3>
+      <p-panelMenu [model]="items"></p-panelMenu>
+    </mat-sidenav>
+
+
+
+    <mat-sidenav-content class="sidenav-content">
+
+
+
+      <mat-toolbar class="navbar nav-black" *ngIf="layoutService.visibilityNav | async">
+        <button mat-button (click)="visible = !visible" style="color: white;">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+
+
+
+        <a class="navbar-brand" (click)="goto('/collections')">
+          Welcome <span style="font-size: 10px;;">{{ '[' + u_name + ']' }} </span>
+        </a>
+
+
+
+        <!-- <p-sidebar [(visible)]="visible" [modal]="false" position="left">
+          <h3>Menu</h3>
+          <p-panelMenu [model]="items"></p-panelMenu>
+        </p-sidebar> -->
+
+        <span class="navbar-spacer"></span>
+
+
+
+        <button mat-button class="icon-white" (click)="onClickHome()" title="homeWebview">
+          <mat-icon>home</mat-icon>
+        </button>
+
+
+        <!-- <button mat-button class="icon-white" (click)="getHistoryPublishedLog()">
+          <mat-icon>history</mat-icon>
+        </button> -->
+
+
+        <div *ngIf="is_show_logout">
+          <button mat-button class="icon-white" (click)="logout()" title="logout">
+            <mat-icon>exit_to_app</mat-icon>
+          </button>
+        </div>
+
+
+      </mat-toolbar>
+
+
+      <router-outlet></router-outlet>
+
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+  <p-confirmDialog></p-confirmDialog>
+
+
+
+
+
+
+
+
+
+
+
+

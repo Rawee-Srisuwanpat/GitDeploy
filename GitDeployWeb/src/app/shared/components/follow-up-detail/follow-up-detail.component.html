@@ -1,0 +1,229 @@
+<div class="container container-sm h-100" fxLayout="row" fxLayoutAlign="center none">
+  <div fxFlex="100%" class="menu-vertical">
+    <mat-card class="mb-3">
+      <!-- <mat-card-content class="content-break">
+        <div class="d-flex ">
+          <div class="input-group">
+            <div class="has-float-label text-content">
+              Visit Fee
+            </div>
+            <div class="has-float-label">
+              <mat-slide-toggle [(ngModel)]="modalData.visit_fee" (change)="visitfeeChange()">
+              </mat-slide-toggle>
+            </div>
+          </div>
+        </div>
+      </mat-card-content> -->
+      <mat-card-content class="content-break" *ngIf="!hidingField">
+        <div class="d-flex ">
+          <div class="input-group">
+            <div class="has-float-label text-content">
+              Action
+            </div>
+            <div class="has-float-label"> <!-- (click)="showlist('action')" -->
+              <label class="height-100" [ngClass]="{'Required': !modalData.action_text }">{{modalData.action_text ||
+                "Required"}}</label>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+      <mat-card-content class="content-break" *ngIf="!hidingField">
+        <div class="d-flex ">
+          <div class="input-group">
+            <div class="has-float-label text-content">
+              Result
+            </div>
+            <div class="has-float-label" (click)="showlist('result')">
+              <label *ngIf="!modalData.result_text" class="height-100 d-flex align-items-center">
+                {{"Required " }} <span class="require-symbol">*</span> <i
+                  class="material-icons i-list inline-block ml-5">list</i></label>
+              <label *ngIf="modalData.result_text" class="height-100 d-flex align-items-center">
+                {{modalData.result_text}}<i class="material-icons i-list inline-block ml-5">list</i></label>
+              <!-- <label class="height-100">Required apiEndpoint</label> -->
+            </div>
+
+          </div>
+        </div>
+      </mat-card-content>
+     
+
+      <mat-card-content class="content-break">
+        <div class="d-flex ">
+              
+          <div class="">
+            <div class="has-float-label text-content">
+              <b><p style="color: #970100;">ก่อนบันทึกตรวจสอบ Location ทุกครั้ง / รูปภาพอย่างน้อย 1 รูป </p></b>
+            </div>
+            
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-content class="content-break">
+        <div class="d-flex ">
+          <div class="input-group">
+            <div class="has-float-label text-content">
+              <label class="Required">Remarks</label><br />
+              หมายเหตุที่ลงพื้นที่
+            </div>
+            <div class="has-float-label">
+
+              <mat-form-field floatLabel='never' style="width: 100%;">
+                <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="5" cdkAutosizeMaxRows="5"
+                  placeholder="Required" [(ngModel)]="modalData.remark"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <!-- <mat-card-content class="content-break">
+        <div class="d-flex ">
+          <div class="input-group">
+            <div class="has-float-label text-content">
+              Mode Of Contact
+            </div>
+            <div class="has-float-label" (click)="showlist('mode_of_contact')">
+              <label class="height-100"
+                [ngClass]="{'Required': !modalData.mode_of_contact }">{{modalData.mode_of_contact ||
+                "Required"}}</label>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-content class="content-break">
+        <div class="d-flex ">
+
+          <div class="input-group">
+            <div class="has-float-label text-content">
+              Place Of Contact
+            </div>
+            <div class="has-float-label" (click)="showlist('place_of_contact')">
+              <label class="height-100"
+                [ngClass]="{'Required': !modalData.place_of_contact }">{{modalData.place_of_contact ||
+                "Required"}}</label>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-content class="content-break">
+        <div class="d-flex ">
+
+          <div class="input-group">
+            <div class="has-float-label text-content">
+              Party Contacted
+            </div>
+            <div class="has-float-label" (click)="showlist('party_contacted')">
+              <label class="height-100"
+                [ngClass]="{'Required': !modalData.party_contacted }">{{modalData.party_contacted ||
+                "Required"}}</label>
+            </div>
+          </div>
+        </div>
+      </mat-card-content> -->
+
+      <mat-card-content class="content-break" *ngIf="!hidingField">
+        <div class="d-flex ">
+          <div class="input-group">
+            <div class="has-float-label text-content">
+              Contact Number
+            </div>
+            <div class="has-float-label">
+              <input appOnlynumber [(ngModel)]="modalData.contact_number" maxlength="10" id="contact_number" type="text"
+                placeholder="Optional" />
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-content>
+        <div class="d-flex ">
+          <div class="input-group">
+            <div class="has-float-label text-content label-b-subject-img">
+            <label class="Required">Img Upload</label> <br/>
+            <label>อัปโหลดรูปภาพ</label>  
+              
+
+            </div>
+            <div class="has-float-label">
+              <div class="d-flex flex-column flex-block-img">
+                <div class="d-flex flex-row pdb-3 d-flex-img">
+                  <div class="d-flex pdr-5 label-b-img">
+                    <label>Required</label>
+                  </div>
+                  <div class="d-flex btn-up-mt2"> <!-- capture="user" -->
+                    <div class="formbold-file-input">
+                      <input #inputupload style="display: none;" type="file" id="imageFile2" 
+                        accept="image/*,*/*" (change)="selectFile($event)" />
+                      <label (click)="upload(inputupload)">
+                        <!-- <span class="material-icons">photo_camera</span> -->
+                        <span class="material-icons">cloud_upload</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="block-image">
+                  <div *ngFor="let Img of images; let i = index" class="block-img1">
+                    <button *ngIf="Img?.file" id="close-img" type="submit" class="btn-close"
+                      (click)="clearImg(i)"></button>
+                    <!-- <button type="button" id="close-img" class="btn-close" class="btn btn-danger btn-lg"><span
+                        class="glyphicon glyphicon-remove"></span></button> -->
+                    <img id="{{'img' + i}}" class="bg-img img-fluid" [src]="Img?.preview || landscapeImg"
+                      (click)="ImgEvent(i)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-content class="mapview">
+
+        <div class="layout-current-position">
+
+          <div class="col-10">
+              <label>Current Location : {{this.addressData.latlong}} </label>
+              
+          </div>
+
+          <div class="col-2" style="display:flex; justify-content: flex-end;">
+            <span id="b1" class="material-icons material-icons-my" (click)="onCurrentLocationClick()" >gps_fixed</span>
+          </div>
+         
+        </div>
+        
+        
+        <div class="container-fluid py-3 h-100">
+          <div id="map"></div>
+          <!-- 13.72698,100.5381994     -->
+        
+
+
+         <!-- <iframe src = "https://maps.google.com/maps?q=13.72698,100.5381994&hl=es;z=14&amp;output=embed" -->
+
+
+         <!-- <div [innerHTML]="aaaa"></div> -->
+
+         <!-- <iframe id="map1" src = "https://maps.google.com/maps?q=13.72698,100.5381994&hl=es;z=14&amp;output=embed"
+         width="100%" height="100%" 
+         style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+         ></iframe> -->
+
+
+        </div>
+      </mat-card-content>
+
+      <mat-card-content>
+        <div class="d-flex justify-content-center align-items-center pb-3" style="margin-top: 4%;">
+          <button class="btn btn-primary btn-upload" (click)="saveData2()" [disabled]="is_disable_clickSave"> Save </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+   
+  </div>
+</div>

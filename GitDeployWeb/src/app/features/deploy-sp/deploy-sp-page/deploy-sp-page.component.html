@@ -1,0 +1,282 @@
+<p-splitter [panelSizes]="[30,70]" styleClass="main-splitter">
+  <ng-template pTemplate="panel">
+    <div #col1 class="col left-col">
+      <!-- 🔹 Column 1: Files -->
+      <p-tabView (onChange)="onTabChange($event)">
+        <p-tabPanel header="Files in Git Server">
+          <div class="col-12">
+            <label>
+              Branch Name :
+            </label>
+            <p-autoComplete [(ngModel)]="valueDropdown" [dropdown]="true" [suggestions]="itemsDropdown" appendTo="body"
+              (completeMethod)="search($event)"> </p-autoComplete>
+          </div>
+
+          <div style="margin-top: 10px;margin-bottom: 10px;">
+            <label>
+              <input type="radio" name="mode" value="all" [(ngModel)]="mode" />
+              Skip Compare Branch
+            </label>
+            <label>
+              <input type="radio" name="mode" value="diff" [(ngModel)]="mode" />
+              Compare with
+            </label>
+            <p-autoComplete [(ngModel)]="valueDropdownTarget" [dropdown]="true" [suggestions]="itemsDropdownTarget"
+              [disabled]="mode == 'all'" (completeMethod)="searchTarget($event)" appendTo="body"> </p-autoComplete>
+          </div>
+
+          <div style="margin-top: 10px;margin-bottom: 10px;">
+            <p-button icon="pi pi-plus" label="Expand all" (click)="expandAll()" styleClass="my-small-btn"></p-button>
+            <p-button icon="pi pi-minus" label="Collapse all" (click)="collapseAll()"
+              styleClass="my-small-btn"></p-button>
+            <p-button icon="pi pi-file" label="view raw file" (click)="viewFileViaPopup('')"
+              styleClass="my-small-btn"></p-button>
+            <p-button icon="pi pi-refresh" label="Fetch" [loading]="isPublishing" [disabled]="isPublishing"
+              (onClick)="fetchFileData()" styleClass="my-small-btn-green"></p-button>
+
+              <p-toggleButton [(ngModel)]="IsCheckedGetEncodding" onLabel="On Encoding" offLabel="Off Encoding" styleClass="my-small-btn" 
+              style="margin-left: 10px;"
+              ></p-toggleButton>
+              
+          </div>
+
+          <hr />
+
+          <div>
+            Files : {{ files.length }}
+          </div>
+
+          <div class="tree-wrapper">
+            <p-tree [value]="filesTree" [filter]="true" filterPlaceholder="Enter filter text" selectionMode="checkbox"
+              styleClass="my-tree" [(selection)]="selectedFiles">
+
+              <ng-template let-node pTemplate="default">
+
+                <span [innerHTML]="highlightEncodingTree(node.label)"></span>
+
+              </ng-template>
+            </p-tree>
+          </div>
+        </p-tabPanel>
+
+        <p-tabPanel header="Batch Group">
+          <label style="margin-right: 62px;">
+            Batch Group Name :
+          </label>
+          <p-autoComplete [(ngModel)]="valueDropdownGroupName" [dropdown]="true" [suggestions]="itemsDropdownGroupName"
+            (ngModelChange)="onGroupNameChange($event)" (onSelect)="onSelectGroupName($event)"
+            (completeMethod)="searchGroupName($event)" field="group_name" appendTo="body">
+          </p-autoComplete>
+
+          <div>
+            <p-button icon="pi pi-plus" label="Expand all" (click)="expandAllTab2()"
+              styleClass="my-small-btn"></p-button>
+            <p-button icon="pi pi-minus" label="Collapse all" (click)="collapseAllTab2()"
+              styleClass="my-small-btn"></p-button>
+          </div>
+
+          <div class="tree-wrapper" style="min-height: 71.25vh;max-height: 71.25vh;">
+            <!-- <p-tree [value]="filesTreeBatchGroupDetail" [filter]="true" filterPlaceholder="Enter filter text"
+              [(selection)]="selectedFilesBatchGroupDetail">
+            </p-tree> -->
+
+
+            <div class="search-box">
+              <i class="pi pi-search search-icon"></i>
+
+              <input pInputText type="text" class="search-input"
+                (input)="tt.filterGlobal($any($event.target).value, 'contains')" placeholder="Enter filter text" />
+            </div>
+
+            <p-contextMenu #cm [model]="menuItems"></p-contextMenu>
+            <p-treeTable #tt [value]="filesTreeBatchGroupDetail" [contextMenu]="cm"
+              [(contextMenuSelection)]="selectedNode" [globalFilterFields]="['label', 'is_active', 'is_run_onetime']"
+              scrollHeight="600px" showGridlines [filterMode]="filterMode" [scrollable]="true"
+              [tableStyle]="{ 'min-width': '30rem' ,   'table-layout': 'fixed' }">
+
+              <ng-template pTemplate="header">
+                <tr>
+                  <th style="width: 70%">Files</th>
+                  <th style="width: 15%">IsActive</th>
+                  <th style="width: 15%">IsRunOneTime</th>
+                </tr>
+              </ng-template>
+
+              <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+
+                <tr [ttContextMenuRow]="rowData.label?.toLowerCase().endsWith('.sql') ? rowNode : null">
+                  <td style="width:70%">
+                    <div class="file-cell">
+                      <p-treeTableToggler [rowNode]="rowNode">
+                      </p-treeTableToggler>
+                      <span class="file-text">
+                        {{ rowData.label }}
+                      </span>
+                    </div>
+                  </td>
+
+                  <td style="width: 15%;">
+                    <!-- {{ rowNode.node.label?.toLowerCase().endsWith('.sql') ? 1 :  ''}} -->
+                    <!-- {{ rowData.is_active }} -->
+                    <span *ngIf="rowData.label?.toLowerCase().endsWith('.sql')"
+                      [ngClass]="getStatusClass(rowData.is_active == 1 ? 'Done' : 'Inactive')">
+                      <i [ngClass]="rowData.is_active == 1 ? 'pi pi-check-circle' : 'pi pi-minus-circle'"></i>
+                    </span>
+                  </td>
+
+                  <td style="width: 15%;">
+                    <!-- {{ rowNode.node.label?.toLowerCase().endsWith('.sql') ? 1 :  ''}} -->
+                    <!-- {{ rowData.is_run_onetime }} -->
+
+                    <span *ngIf="rowData.label?.toLowerCase().endsWith('.sql')"
+                      [ngClass]="getStatusClass(rowData.is_run_onetime == 1 ? 'Done' : 'Inactive')">
+                      <i [ngClass]="rowData.is_run_onetime == 1 ? 'pi pi-check-circle' : 'pi pi-minus-circle'"></i>
+                    </span>
+
+                  </td>
+                </tr>
+
+              </ng-template>
+
+            </p-treeTable>
+
+
+          </div>
+        </p-tabPanel>
+      </p-tabView>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="panel">
+    <p-splitter layout="vertical" [panelSizes]="[60,40]" (onResizeEnd)="onResizeEnd2($event)">
+      <ng-template pTemplate="panel">
+        <p-splitter layout="horizontal" [panelSizes]="[50,50]">
+          <ng-template pTemplate="panel">
+            <!-- 🔹 Column 2: Actions -->
+            <div #col2 class="col right-col">
+              <div class="action-buttons">
+                <h3>Database target</h3>
+                <button mat-icon-button (click)="openDialog()">
+                  <mat-icon style="color: green;">add</mat-icon>
+                </button>
+                <button mat-icon-button (click)="removeDbConfig()">
+                  <mat-icon style="color: red;">remove</mat-icon>
+                </button>
+                <button mat-icon-button (click)="editDbConfig()">
+                  <mat-icon style="color: green;">description</mat-icon>
+                </button>
+              </div>
+              <div class="db-select-wrap">
+                <p-multiSelect class="full-width" [options]="itemsDropDownDatabaseList"
+                  [(ngModel)]="selectedItemsDropDownDatabaseList" optionLabel="name" dataKey="id" 
+                   display="chip" [disabled]="isPublishing"
+                  [showClear]="true" size="small" appendTo="body" placeholder="Select Database">
+                </p-multiSelect>
+              </div>
+
+              <div style="margin-top: 4px;">
+                <p-button label="Publish SQL Tab 1" [loading]="isPublishing" [disabled]="isPublishing"
+                  (onClick)="publish()" styleClass="my-small-btn" [hidden]="isShowButtonPublish"></p-button>
+                <p-button label="Publish SQL Tab 2" [loading]="isPublishing" [disabled]="isPublishing"
+                  (onClick)="publish2()" styleClass="my-small-btn" [hidden]="!isShowButtonPublish"></p-button>
+                <p-button label="Cancel" [disabled]="!isPublishing" (onClick)="cancel()"
+                  styleClass="my-small-btn"></p-button>
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template pTemplate="panel">
+            <!-- 🔹 Column 3: Result -->
+            <div #col3 class="col right-col">
+              <h3>Published {{this.jobStatus}} {{ this.publishtedAmount}} items</h3>
+
+
+              <div #divtable class="table-published-wrapper">
+                <p-table *ngIf="showTable" #dt styleClass="my-table" [value]="publishedFiles" [scrollable]="true"
+                  [scrollHeight]="tableHeight" stripedRows showGridlines>
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th pSortableColumn="id" style="width: 50px;">
+                        <div class="th-col"><span>ID</span></div>
+                      </th>
+                      <th>
+                        <div class="th-col"><span>File Name</span></div>
+                      </th>
+                      <th>
+                        <div class="th-col"><span>Branch Name</span></div>
+                      </th>
+                      <th>
+                        <div class="th-col"><span>Status</span></div>
+                      </th>
+                      <th>
+                        <div class="th-col"><span>Database Target</span></div>
+                      </th>
+                      <th>
+                        <div class="th-col"><span>Start Time</span></div>
+                      </th>
+                      <th>
+                        <div class="th-col"><span>End Time</span></div>
+                      </th>
+                      <th>
+                        <div class="th-col"><span>Spent Time</span></div>
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-row>
+                    <tr>
+                      <td style="min-width: 50px;">{{ row.id }}</td>
+                      <td style="min-width: 150px;max-width: 200px;">
+                        <div class="file-col">{{ row.name | fileName }}</div>
+                      </td>
+                      <td style="min-width: 150px;"><button (click)="showPath(row.name)">...</button>{{ row.branchName
+                        }}
+                      </td>
+                      <td style="min-width: 150px;">
+                        <span [ngClass]="getStatusClass(row.status)">
+                          <i [ngClass]="getStatusIcon(row)"></i> {{ row.status }}</span>
+                      </td>
+                      <td style="min-width: 150px;">{{ getDatabaseTargetName(row.databaseTarget) }}</td>
+                      <td style="min-width: 150px;">{{ row.stratTime }}</td>
+                      <td style="min-width: 150px;">{{ row.endTime }}</td>
+                      <td style="min-width: 150px;">{{ row.spentTime }}</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+
+            </div>
+          </ng-template>
+        </p-splitter>
+      </ng-template>
+
+      <ng-template pTemplate="panel">
+        <div #divSignal class="log-wrapper">
+          <div class="log-content" [innerHTML]="signalRText">
+            <!-- {{ signalRText }} -->
+          </div>
+        </div>
+      </ng-template>
+    </p-splitter>
+  </ng-template>
+</p-splitter>
+
+<p-blockUI [blocked]="blocked">
+
+  <div class="card">
+    <h2>Loading</h2>
+
+    <p>
+      ข้อมูลกำลังถูกประมวลผล กรุณารอสักครู่...
+    </p>
+
+    <p-progressBar mode="indeterminate" [style]="{ height: '6px' }"></p-progressBar>
+  </div>
+
+</p-blockUI>
+
+
+<p-dialog header="Full Path" [(visible)]="showDialog" [modal]="true" [style]="{width: '50vw'}">
+  <pre>{{ selectedPath }}</pre>
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>

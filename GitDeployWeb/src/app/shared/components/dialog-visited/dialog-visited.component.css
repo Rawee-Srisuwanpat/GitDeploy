@@ -1,0 +1,177 @@
+.content-break {
+    box-shadow: 0 1px 0 0 rgb(206, 196, 196) !important;
+    margin-bottom: 10px !important;
+    margin-top: 10px !important;
+}
+
+.mat-card {
+    padding: 0 !important;
+}
+
+.item {
+    width: 100%;
+    /* padding: 20px !important; */
+}
+
+.d-col {
+    width: 50%;
+}
+
+.text-content {
+    color: #001850 !important;
+}
+
+.calendar {
+
+    display: flex;
+    justify-content: center;
+}
+
+
+
+
+.unselectable {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* color: #cc0000; */
+}
+
+
+
+
+.dialog-header {
+    width: 100%;
+    height: 40px;
+    position: relative;
+}
+
+
+.close-btn {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    background: #fff;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.block-image .block-img1 {
+    margin-top: 20px;
+    display: inline-flex;
+    flex-direction: row;
+    gap: 16px;
+    justify-content: start;
+    align-items: center;
+    padding: 10px;
+}
+
+.block-image .block-img1 .bg-img {
+    width: 80px;
+    /* ปรับขนาดรูปตามต้องการ */
+    height: 80px;
+    /* ปรับขนาดรูปให้เท่ากัน */
+    object-fit: cover;
+    /* ตัดรูปให้เต็มขนาดโดยไม่ยืด */
+    border-radius: 8px;
+    /* ถ้าอยากให้มุมโค้ง */
+    cursor: pointer;
+    /* ถ้าต้องการให้คลิกได้ */
+    transition: transform 0.2s;
+    /* สำหรับ effect hover */
+}
+
+.block-image .block-img1 img:hover {
+    transform: scale(1.05);
+    /* ขยายเล็กน้อยเมื่อ hover */
+}
+
+.d-col {
+    padding-left: 20px;
+}
+
+
+.mapview {
+    height: 350px !important;
+}
+
+
+.block-image{
+    display: grid;
+    grid-auto-rows: auto;
+    grid-gap:4px;
+    grid-template-columns: auto auto auto;
+    margin: 15px 0;
+  }
+
+
+@media (min-width: 640px) {
+    .calendar {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .mat-calendar {
+        width: 80%;
+
+    }
+
+
+}
+
+
+@media (max-width: 768px) {
+    .block-image {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .block-image .block-img1 {
+        margin-bottom: 15px;
+    }
+
+    .d-flex-img {
+        flex-direction: column !important;
+    }
+
+    .d-flex-img .mb-auto {
+        padding-top: 1.5rem !important;
+    }
+
+    .btn-up-mt2 {
+        margin-top: 10px !important;
+    }
+
+    .mapview {
+        height: 350px !important;
+    }
+
+
+}
+
+@media (max-width: 576px) {
+    .block-image {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .container {
+        max-height: 100% !important;
+    }
+
+    .btn-up-mt2 {
+        margin-top: 10px !important;
+    }
+
+    .mapview {
+        height: 350px !important;
+    }
+}

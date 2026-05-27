@@ -1,0 +1,121 @@
+mat-card-title {
+    color: var(--color-primary);
+}
+
+.mat-card-subtitle, .mat-card-content {
+    font-family: Roboto, "Helvetica Neue", sans-serif !important;
+    font-size: 14px !important;
+}
+
+.mat-card-content {
+    font-family: Roboto, "Helvetica Neue", sans-serif !important;
+    font-size: 14px !important;
+}
+
+.mat-card {
+    padding: 0 !important;
+}
+
+.mat-card-title {
+    font-size: 18px !important;
+    font-weight: 900 !important;
+}
+
+.flex-items {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.flex-items.content {
+    width: 75%;
+}
+
+.flex-items.area {
+    width: 21%;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.space-latlong {
+    padding-right: 1rem !important;
+}
+
+.flex-items.blockbutton {
+    width: 4%;
+    justify-content: space-between;
+    align-items: center;
+    height: 65px;
+}
+
+.pd-5 {
+    padding: 5px !important;
+}
+
+
+.Flex-item {
+    flex: 1 1 auto;
+    position: relative;
+    text-align: center;
+    height: 100%;
+    width: 100%;
+    border: solid 1px rgb(215 207 207);
+    border-radius: 0;
+    background: rgb(215 233 228);
+}
+
+.Flex-item.last-node {
+    background: rgb(255, 255, 255);
+    border: none;
+}
+
+.text-tittle {
+    color: #001850 !important;
+}
+
+.unselectable {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* color: #cc0000; */
+}
+
+
+@media (min-width: 300px) and (max-width: 500px) {
+    .wrap {
+        word-wrap: break-word !important;
+        white-space: normal;
+    }
+
+    .flex-items.area {
+        width: 15%;
+    }
+    
+    .flex-items.blockbutton {
+        width: 10%;
+        height: 45px;
+    }
+}
+
+@media (min-width: 700px) and (max-width: 900px) {
+    .flex-items.area {
+        width: 20%;
+    }
+    
+    .flex-items.blockbutton {
+        width: 5%;
+        height: 60px;
+    }
+}
+
+@media (min-width: 900px) and (max-width: 1000px) {
+    .flex-items.area {
+        width: 20%;
+    }
+    
+    .flex-items.blockbutton {
+        width: 5%;
+        height: 60px;
+    }
+}

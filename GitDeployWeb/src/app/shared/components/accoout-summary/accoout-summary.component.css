@@ -1,0 +1,37 @@
+.content-break {
+    box-shadow: 0 1px 0 0 rgb(206, 196, 196) !important;
+}
+
+.mat-card {
+    padding: 0 !important;
+}
+
+.item {
+    width: 100%;
+    padding: 10px !important;
+}
+
+.d-col {
+    width: 50%;
+}
+
+.text-content {
+    color: #001850 !important;
+}
+
+.unselectable {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* color: #cc0000; */
+}
+
+
+@media (min-width: 300px) and (max-width: 500px) {
+    .item {
+        word-wrap: break-word !important;
+        white-space: normal;
+    }
+}

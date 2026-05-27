@@ -1,0 +1,90 @@
+<div class="container mat-table-size" fxLayout="row" fxLayoutAlign="center none">
+  <div class="row">
+
+
+    <div class="btn-layout">
+
+      <button id="no-print" class="btn btn-primary" (click)="onPrint()">
+        <i class="bi bi-file-earmark-pdf me-2"></i>
+        Preview</button>
+      <div *ngIf="loading">
+        <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+      </div>
+
+      <!-- <div style="display: flex;justify-content: flex-start;align-items: center;gap: 12px;">
+        <span class="material-icons icon-blue" (click)="onPrint()">
+          print
+        </span>
+        <span class="material-icons icon-blue" (click)="onDownload()">
+          download
+        </span>
+      </div> -->
+
+
+    </div>
+
+  </div>
+  <div fxFlex="95%">
+    <mat-card>
+      <mat-card-content>
+        <table mat-table [dataSource]="dataSource" matSort>
+
+          <ng-container matColumnDef="AC">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Action </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.AC}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="DTA">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Action Date </th>
+            <td mat-cell *matCellDef="let element" class="unselectable">
+              {{element.DTA | date:'dd/MM/yyyy'}}
+              <!-- {{element.DTA }} -->
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="RCD">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Result </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.RCD}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="NA">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Next Action </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.NA}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="DNA">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Next Action Date </th>
+            <td mat-cell *matCellDef="let element" class="unselectable">
+              {{element.DNA | date:'dd/MM/yyyy'}}
+              <!-- {{element.DNA }}  -->
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="RMK">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Remark </th>
+            <td mat-cell *matCellDef="let element" class="unselectable"> {{element.RMK}} </td>
+          </ng-container>
+
+          <!-- <ng-container matColumnDef="command">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header></th>
+            <td mat-cell *matCellDef="let element" class="icon-cell">
+              <button class="small-circle-icon" color="primary" matTooltip="view visited"
+                (click)="onClickInfo(element)">
+                <mat-icon class="no-color">location_on</mat-icon>
+              </button>
+
+              <button class="small-circle-icon" color="primary" matTooltip="Go to map" (click)="openMap(element)">
+                <mat-icon class="no-color">near_me</mat-icon>
+              </button>
+            </td>
+          </ng-container> -->
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+    <mat-paginator class="mat-paginator-size" [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+  </div>
+
+</div>

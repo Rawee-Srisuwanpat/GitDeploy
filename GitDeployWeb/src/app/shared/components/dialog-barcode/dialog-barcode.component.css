@@ -1,0 +1,173 @@
+.content-break {
+    box-shadow: 0 1px 0 0 rgb(206, 196, 196) !important;
+    margin-bottom: 10px !important;
+    margin-top: 10px !important;
+}
+
+.mat-card {
+    padding: 0 !important;
+}
+
+.item {
+    width: 100%;
+    /* padding: 20px !important; */
+}
+
+.d-col {
+    width: 50%;
+}
+
+.text-content {
+    color: #001850 !important;
+}
+
+.calendar {
+   
+    display: flex;
+    justify-content: center;
+}
+
+
+
+.unselectable {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* color: #cc0000; */
+}
+
+.btnClose {
+    /* width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: gray;
+    margin-top: 4px; 
+    margin-left: 4px;  
+    padding-right: 5px;  
+    color: white; 
+    font-size: 12px; */
+    cursor: pointer;
+    text-align: center;
+}
+
+
+.btnClear {
+     cursor: pointer;
+     position: relative;
+     transition: right 0.2s;
+     right: 30px;
+     margin-top: 3px;
+}
+
+
+.three h1 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.5em;
+    padding-bottom: 15px;
+    position: relative;
+} 
+
+.three h1:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 5px;
+    width: 55px;
+    background-color: #111;
+  }
+
+.three h1:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    height: 1px;
+    width: 95%;
+    max-width: 255px;
+    background-color: #333;
+  }
+  
+  .small {
+    /* zoom: 50%;  */
+ }
+
+ .bar-code-dialog {
+    transform: rotate(90deg);
+    margin-top: 60%;
+ }
+
+ .bar-code-dialog-text {
+    margin-left: 13%;
+    width: 100%;
+    text-align: center;
+ }
+
+@media (min-width: 300px) and (max-width: 500px) {
+    .item {
+        word-wrap: break-word !important;
+        white-space: normal;
+    }
+}
+
+
+@media (min-width: 640px) {
+    .calendar {
+        width : 100%;
+        height:  100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .mat-calendar {
+        width : 80%;
+        
+    }
+
+
+}
+
+@media only screen and (max-width: 600px) {
+    .bar-code-dialog {
+        transform: rotate(90deg);
+        margin-top: 25%;
+     }
+
+     .bar-code-dialog-text {
+        display: block !important;
+        margin-left: 25%;
+        width: 106%;
+        text-align: center;
+     }
+
+     .small {
+        zoom: 60%;  
+     }
+    
+
+}
+
+
+@media only screen and (min-width: 600px) {
+    .bar-code-dialog {
+        transform: rotate(90deg);
+        margin-top: 50%;
+     }
+
+     .bar-code-dialog-text {
+        display: block !important;
+        margin-left: 10%;
+        width: 106%;
+        text-align: center;
+     }
+
+     .small {
+        zoom: 100%;  
+     }
+  
+}

@@ -1,0 +1,45 @@
+<!-- <h1 mat-dialog-title>
+  {{title}}
+</h1>
+
+<div mat-dialog-content>
+  <p>{{message}}</p>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="onDismiss()">No</button>
+  <button mat-raised-button color="primary" (click)="onConfirm()">Yes</button>
+</div> -->
+
+<div class="overlay" (click)="clickOutside($event)">
+  <div #dialogElem class="box-dialog">
+    <button mat-icon-button class="close-button" (click)="onDismiss()">
+      <mat-icon class="close-icon" color="warn">close</mat-icon>
+    </button>
+    <div class="modal-dialog modal-confirm">
+      <div class="modal-content">
+        <div class="modal-header flex-column">
+          <div class="icon-box">
+            <!-- <i class="material-icons">&#xE5CD;</i> -->
+            <i class="material-icons">&#xE876;</i>
+          </div>
+          <h4 class="modal-title w-100">{{title}}</h4>
+          <!-- <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button> -->
+
+        </div>
+        <div class="modal-body mt-5">
+          <p>{{message}}</p>
+           <!-- <p [innerHTML]={{message}}></p>  -->
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-success" data-dismiss="modal" (click)="onConfirm()">Comfirm</button>
+          <button type="button" class="btn btn-danger btn-mt-5" (click)="onDismiss()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- <div class="modal">
+
+</div> -->

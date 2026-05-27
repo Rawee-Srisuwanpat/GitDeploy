@@ -1,0 +1,89 @@
+<div class="container container-sm" fxLayout="row" fxLayoutAlign="center none">
+    <div fxFlex="95%" class="menu-vertical">
+
+        <div class="row">
+            <div class="col-11">
+                <!-- <span style="font-weight: bolder;">{{titleText}}</span> -->
+
+                <div class="three">
+                    <h1>{{titleText}}</h1>
+                </div>
+            </div>
+
+
+            <div class="col-1">
+                <!-- <button class="btnClose" (click)="onCloseDialog()"> X</button> -->
+                <span class="material-icons btnClose" (click)="onCloseDialog()" >
+                    close
+                </span> 
+            </div>
+            
+        </div>
+
+        <!-- style="display: inline;" -->
+        <div class="row" style="margin-top: 2px;">
+            <span style="font-weight: bold;">Select</span>
+        </div>
+        <div class="mb-3">
+            <div  style=" display: inline-flex;width: 105%">
+
+                <!-- (keyup)="onSearch()"     (ngModelChange)="valuechange($event)"-->
+              
+                <input id="inputSearch" type="text" style="width: 100%;margin: 3px;"    [(ngModel)]="searchText" 
+                 (keyup) ="onSearch() " />
+                <span class="material-icons btnClear" (click)="onClear()" >
+                    backspace
+                </span> 
+
+                <!-- <small id="aaaaaa123"  class="btn-search"  (click)="onSearch()" >
+                </small>  -->
+               
+            </div>
+        </div>
+
+        <div *ngIf="is_show_calendar">
+
+
+            <div class="calendar">
+                <mat-calendar [(selected)]="selected" (selectedChange)="onSelect($event)"
+                    [minDate]="startDate"></mat-calendar>
+            </div>
+
+            <!-- <mat-card class="demo-inline-calendar-card">
+                
+            </mat-card> -->
+            <!-- <p>Selected date: {{selected}}</p> -->
+            <div style="display: flex;justify-content: center;">
+                <button class="btn btn-primary btn-upload" (click)="onClickSetDate()"> SET DATE </button>
+            </div>
+        </div>
+
+
+
+
+
+        <div *ngIf="is_show_list">
+
+            
+
+            <mat-card class="mb-3">
+                <div *ngFor="let item of dataList">
+                    <mat-card-content class="content-break">
+                        <div class="d-flex item" (click)="returnValue(item.key,item.value,item.type)"
+                            style="width: 100%;">
+                            <div class="unselectable">{{item.key +' | '+item.value}}</div>
+                        </div>
+                    </mat-card-content>
+                </div>
+            </mat-card>
+
+        </div>
+
+
+
+
+
+
+
+    </div>
+</div>

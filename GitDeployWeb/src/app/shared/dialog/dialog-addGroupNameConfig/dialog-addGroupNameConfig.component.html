@@ -1,0 +1,22 @@
+<div class="overlay" >
+  <div class="dialog">
+
+    <h3>{{title}}</h3>
+
+    <div class="form-row">
+      <label>Group name</label>
+      <input type="text" [(ngModel)]="name">
+    </div>
+
+    <!-- <div class="form-row">
+      <label>ConnectionString</label>
+      <textarea  rows="4"  [(ngModel)]="detail"></textarea>
+    </div> -->
+
+    <div class="actions">
+      <button (click)="onCancel()">Cancel</button>
+      <button (click)="onSave()">Save</button>
+    </div>
+
+  </div>
+</div>

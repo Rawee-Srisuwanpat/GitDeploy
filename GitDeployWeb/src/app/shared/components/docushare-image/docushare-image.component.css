@@ -1,0 +1,111 @@
+.content-break {
+    box-shadow: 0 1px 0 0 rgb(206, 196, 196) !important;
+}
+
+
+
+.mat-card {
+    padding: 0 !important;
+}
+
+.item {
+    width: 100%;
+    padding: 20px !important;
+}
+
+.d-col {
+    width: 50%;
+}
+
+.text-content {
+    color: #001850 !important;
+}
+
+.unselectable {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* color: #cc0000; */
+}
+
+.text-Required {
+    color :darkgray;
+}
+
+.text-normal {
+    color :black;
+}
+.text-red {
+    color: red;
+}
+
+input {
+    border: none;
+}
+
+input:focus {
+    outline: none;
+    
+}
+
+textarea {
+    border: none;
+    width: 100%;
+}
+
+textarea:focus {
+    outline: none;
+    
+}
+::placeholder{
+    color: darkgray;
+    opacity: 1; /* Firefox */
+}
+::-ms-input-placeholder { /* Edge 12-18 */
+    color: darkgray;
+  }
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+
+
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+
+table {
+    width: 100%;
+}
+  
+:host ::ng-deep #th_preview {
+    width: 5%;
+}
+
+:host ::ng-deep #th_row_number {
+    width: 5%;
+}
+
+/* :host ::ng-deep #th_file_name>div:first-child {
+    width: 90%;
+  } */
+
+
+  
+
+@media (min-width: 300px) and (max-width: 500px) {
+    .item {
+        word-wrap: break-word !important;
+        white-space: normal;
+    }
+}
