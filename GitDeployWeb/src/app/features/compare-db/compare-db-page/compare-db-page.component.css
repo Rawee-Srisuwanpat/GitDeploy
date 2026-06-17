@@ -1,0 +1,448 @@
+.col {
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: auto;
+}
+
+.left-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  /* height: 100%; */
+  overflow: auto;
+  padding: 8px;
+  flex: 1;
+}
+
+
+
+.right-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  overflow: hidden;
+  max-height: 50vh;
+}
+
+
+.log-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+:host ::ng-deep .p-splitter {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+:host ::ng-deep .p-splitter-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  white-space: pre-line;
+  border: 1px solid #ccc;
+  padding: 8px;
+  margin: 0;
+}
+
+/* ปุ่มจัดกลาง */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+
+
+.status-done {
+  color: green;
+  font-weight: 700;
+}
+
+.status-failed {
+  color: red;
+  font-weight: 700;
+}
+
+.status-running {
+  color: black;
+  font-weight: 700;
+}
+
+.status-Inactive {
+  color: rgb(245, 79, 8);
+  font-weight: 700;
+}
+
+.status-SkipOnRuleOneTime {
+  color: rgb(235, 4, 243);
+  font-weight: 700;
+}
+
+.status-default {
+  color: black;
+}
+
+hr {
+  width: 100%;
+  flex: 0 0 100%;
+}
+
+:host ::ng-deep .my-small-btn {
+  font-size: 13px;
+  padding: 6px 12px !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+  margin-left: 10px;
+}
+
+:host ::ng-deep .my-small-btn-green {
+  font-size: 13px;
+  padding: 6px 12px !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+  margin-left: 10px;
+
+  background-color: #02c529;
+  border: none;
+}
+
+.file-row span {
+  word-break: break-all;
+  /* 👈 ตัดคำยาว */
+}
+
+.file-row.active {
+  background-color: #e6f0ff;
+  border: 1px solid #4da3ff;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  /* ระยะห่างระหว่างปุ่ม */
+}
+
+.rowCheckBox {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  /* ลดให้พอดี checkbox */
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rowCheckBox input {
+  margin: 0;
+}
+
+.rowCheckBox label {
+  margin: 0;
+  line-height: 1.2;
+  /* 🔥 ลด spacing */
+}
+
+
+:host ::ng-deep .p-autocomplete {
+  width: 100% !important;
+  height: 30px;
+  display: flex !important;
+}
+
+:host ::ng-deep .p-autocomplete-input {
+  width: 100% !important;
+  flex: 1;
+}
+
+
+:host ::ng-deep .p-multiselect-label-container {
+  white-space: normal !important;
+}
+
+:host ::ng-deep .p-multiselect-label {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  /* ขึ้นบรรทัดใหม่ */
+  gap: 6px;
+  overflow: visible !important;
+}
+
+:host ::ng-deep .p-multiselect-token {
+  margin: 4px;
+}
+
+:host ::ng-deep .p-multiselect-close {
+  display: none !important;
+}
+
+:host ::ng-deep .p-multiselect-clear-icon {
+  display: none !important;
+}
+
+
+:host ::ng-deep .p-multiselect {
+  min-height: 32px;
+  font-size: 13px;
+}
+
+:host ::ng-deep .p-multiselect-label {
+  padding: 4px 8px !important;
+}
+
+:host ::ng-deep .p-multiselect-trigger {
+  width: 2rem;
+}
+
+:host ::ng-deep .p-multiselect-token {
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+
+:host ::ng-deep .full-width {
+  width: 100% !important;
+}
+
+:host ::ng-deep .full-width .p-multiselect {
+  width: 100% !important;
+}
+
+.db-select-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+:host ::ng-deep .file-col {
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+
+
+
+
+
+:host ::ng-deep .p-splitter {
+  height: 100%;
+}
+
+:host ::ng-deep .p-splitter-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+:host ::ng-deep .p-splitter-gutter {
+  height: 10px;
+}
+
+:host ::ng-deep .p-splitter-gutter-handle {
+  height: 4px;
+  width: 80px;
+}
+
+:host ::ng-deep .p-splitter-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+:host ::ng-deep .my-tree {
+
+  overflow: auto;
+  max-height: 60vh;
+  height: 100vh;
+
+  white-space: nowrap;
+}
+
+
+.log-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.log-content {
+
+  display: block;
+  white-space: pre-wrap;
+
+  overflow-x: auto;
+  overflow-y: auto;
+
+  word-break: normal;
+  overflow-wrap: normal;
+
+  min-height: 0;
+  overflow: auto;
+
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.6;
+
+  background: #111;
+  color: #ddd;
+
+  padding: 12px;
+  border-radius: 6px;
+  max-height: 30vh;
+}
+
+.tree-wrapper {
+
+  flex: 1;
+
+  min-height: 0;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+}
+
+:host {
+  display: flex;
+  flex-direction: column;
+  /* height: 100vh; */
+  min-height: 0;
+}
+
+:host ::ng-deep .main-splitter {
+  height: 100%;
+  min-height: 0;
+}
+
+:host ::ng-deep .p-splitter {
+  /* height: 100%; */
+  min-height: 0;
+}
+
+:host ::ng-deep .p-splitter-panel {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+  min-width: 0;
+
+  overflow: hidden;
+}
+
+
+
+.table-published-wrapper {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+  min-width: 0;
+
+  overflow: hidden;
+
+}
+
+:host ::ng-deep .my-table {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+:host ::ng-deep .my-table .p-datatable-wrapper {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow: auto;
+}
+
+
+.file-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.file-text {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 14px;
+  z-index: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding-right: 36px;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep .p-datatable-wrapper{
+  height:100% !important;
+}
+
+::ng-deep .encoding-error {
+  color: red;
+  font-weight: bold;
+}
+
+
+::ng-deep .utf-success {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+::ng-deep .utf-error {
+  color: #ef4444;
+  font-weight: bold;
+}
+

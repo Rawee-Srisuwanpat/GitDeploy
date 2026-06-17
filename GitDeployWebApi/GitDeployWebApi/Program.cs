@@ -21,6 +21,8 @@ builder.Services.AddSingleton<IGroupDetailService, GroupDetailService>();
 builder.Services.AddSingleton<IScriptReplacePathService, ScriptReplacePathService>();
 builder.Services.AddSingleton<IAuthenService, AuthenService>();
 builder.Services.AddSingleton<IUserService, UserService>();
+builder.Services.AddTransient<ICompareDbService, CompareDbService>();
+
 
 builder.Services.AddTransient<IPublishFileRepository, PublishFileRepository>();
 builder.Services.AddTransient<IConnectionConfigRepository, ConnectionConfigRepository>();

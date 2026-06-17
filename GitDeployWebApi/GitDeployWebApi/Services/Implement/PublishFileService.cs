@@ -759,16 +759,20 @@ namespace GitDeployWebApi.Services.Implement
 
 
                 files = files.Where(z => z.EndsWith(".sql")).ToList();
-                var result = new List<string>();
+                //var result = new List<string>();
+                var result = new ConcurrentDictionary<string, string>();
                 if (req.IsGetEncoding == "1")
                 {
-                    foreach (var x in files)
+                    //foreach (var x in files)
+                    Parallel.ForEach(files, x =>
                     {
                         var entry = branch.Tip[x];
                         if (entry == null)
-                            continue;
+                            //continue;
+                            return;
                         if (entry.TargetType != TreeEntryTargetType.Blob)
-                            continue;
+                            //continue;
+                            return;
 
                         var blob = (Blob)entry.Target;
 
@@ -780,11 +784,20 @@ namespace GitDeployWebApi.Services.Implement
                         byte[] bytes = ms.ToArray();
 
                         string encoding = checkEncoding(bytes);
-                        result.Add($"{x}({encoding})");
+                        //result.Add($"{x}({encoding})");
+                        result[x] = $"{x}({encoding})";
 
 
-                    }
-                    files = result;
+                    });
+                    //files = result.ToList();
+                    files = files
+                         .Select(x =>
+                         {
+                             result.TryGetValue(x, out var value);
+                             return value;
+                         })
+                         .Where(x => x != null)
+     .ToList();
                 }
 
             }

@@ -1,0 +1,168 @@
+<p-splitter [panelSizes]="[30,70]" styleClass="main-splitter">
+  <ng-template pTemplate="panel">
+    <div #col1 class="col left-col">
+      <!-- 🔹 Column 1: Files -->
+      <div>
+        <div class="action-buttons">
+          <h3>Database target</h3>
+          <button mat-icon-button (click)="openDialog()">
+            <mat-icon style="color: green;">add</mat-icon>
+          </button>
+          <button mat-icon-button (click)="removeDbConfig()">
+            <mat-icon style="color: red;">remove</mat-icon>
+          </button>
+          <button mat-icon-button (click)="editDbConfig()">
+            <mat-icon style="color: green;">description</mat-icon>
+          </button>
+        </div>
+
+
+        <h3>BaseLine Database</h3>
+        <div style="margin-top: 10px;margin-bottom: 10px;">
+          <label>
+            <input type="radio" value="1" [(ngModel)]="is_skip_baseline_db" />
+            Skip Fetch data
+          </label>
+          <label>
+            <input type="radio" value="0" [(ngModel)]="is_skip_baseline_db" />
+            Fetch new data
+          </label>
+        </div>
+        <div class="db-select-wrap">
+          <p-multiSelect class="full-width" [options]="itemsDropDownDatabaseList"
+            [(ngModel)]="selectedItemsDropDownDatabaseSourceList" optionLabel="name" dataKey="id" display="chip"
+            [disabled]="isPublishing" [showClear]="true" size="small" appendTo="body" placeholder="Select Database">
+          </p-multiSelect>
+        </div>
+
+        <h3>Destination Database</h3>
+        <div style="margin-top: 10px;margin-bottom: 10px;">
+          <label>
+            <input type="radio" value="1" [(ngModel)]="is_skip_destination_db" />
+            Skip Fetch data
+          </label>
+          <label>
+            <input type="radio" value="0" [(ngModel)]="is_skip_destination_db" />
+            Fetch new data
+          </label>
+        </div>
+        <div class="db-select-wrap">
+          <p-multiSelect class="full-width" [options]="itemsDropDownDatabaseList"
+            [(ngModel)]="selectedItemsDropDownDatabaseDestinationList" optionLabel="name" dataKey="id" display="chip"
+            [disabled]="isPublishing" [showClear]="true" size="small" appendTo="body" placeholder="Select Database">
+          </p-multiSelect>
+        </div>
+
+        <div style="margin-top: 4px;">
+          <p-button label="Compare" [loading]="isPublishing" [disabled]="isPublishing" (onClick)="compareDB()"
+            styleClass="my-small-btn" [hidden]="isShowButtonPublish"></p-button>
+          <!-- <p-button label="Publish SQL Tab 2" [loading]="isPublishing" [disabled]="isPublishing"
+                  (onClick)="publish2()" styleClass="my-small-btn" [hidden]="!isShowButtonPublish"></p-button> -->
+          <!-- <p-button label="Cancel" [disabled]="!isPublishing" (onClick)="cancel()"
+                  styleClass="my-small-btn"></p-button> -->
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="panel">
+    <p-splitter layout="vertical" [panelSizes]="[60,40]" (onResizeEnd)="onResizeEnd2($event)">
+      <ng-template pTemplate="panel">
+        <p-splitter layout="horizontal" [panelSizes]="[50,50]">
+          <ng-template pTemplate="panel">
+
+            <div style="margin-top: 10px;margin-bottom: 10px;">
+            <p-button icon="pi pi-plus" label="Expand all" (click)="expandAll()" styleClass="my-small-btn"></p-button>
+            <p-button icon="pi pi-minus" label="Collapse all" (click)="collapseAll()"
+              styleClass="my-small-btn"></p-button>
+            <p-button icon="pi pi-file" label="view raw file" (click)="viewFileViaPopup('')"
+              styleClass="my-small-btn"></p-button>
+            
+           
+              
+          </div>
+
+            <!-- 🔹 Column 2: Actions -->
+            <!-- <div>
+              <table class="table table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>File</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr *ngFor="let item of resultCompareDB">
+                    <td>
+                      <span [ngClass]="{
+                                        'badge bg-success': item.Status == 0,
+                                        'badge bg-warning': item.Status == 1,
+                                        'badge bg-danger': item.Status == 2,
+                                        'badge bg-primary': item.Status == 3
+                                      }">
+                        {{ getStatusText(item.status)}}
+                      </span>
+                    </td>
+
+                    <td>{{ item.relativePath }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div> -->
+
+
+            <div class="tree-wrapper">
+              <p-tree [value]="filesTree" [filter]="true" filterPlaceholder="Enter filter text" selectionMode="checkbox"
+                styleClass="my-tree" [(selection)]="selectedFiles">
+
+                <ng-template let-node pTemplate="default">
+
+                  
+
+                  <span *ngIf="node.data?.status != null" class="ms-2 badge" [ngClass]="{
+        'bg-success': node.data.status == 0,
+        'bg-warning': node.data.status == 1,
+        'bg-danger': node.data.status == 2,
+        'bg-primary': node.data.status == 3
+      }">
+
+                    {{ '('+getStatusText(node.data.status)+')' }}
+
+                  </span>
+                  <span [innerHTML]="highlightEncodingTree(node.label)"></span>
+
+                </ng-template>
+              </p-tree>
+            </div>
+          </ng-template>
+
+
+        </p-splitter>
+      </ng-template>
+
+
+    </p-splitter>
+  </ng-template>
+</p-splitter>
+
+<p-blockUI [blocked]="blocked">
+
+  <div class="card">
+    <h2>Loading</h2>
+
+    <p>
+      ข้อมูลกำลังถูกประมวลผล กรุณารอสักครู่...
+    </p>
+
+    <p-progressBar mode="indeterminate" [style]="{ height: '6px' }"></p-progressBar>
+  </div>
+
+</p-blockUI>
+
+
+<p-dialog header="Full Path" [(visible)]="showDialog" [modal]="true" [style]="{width: '50vw'}">
+  <pre>{{ selectedPath }}</pre>
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>

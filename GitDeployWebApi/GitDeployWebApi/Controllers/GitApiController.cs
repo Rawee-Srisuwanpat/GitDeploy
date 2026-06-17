@@ -1,10 +1,12 @@
 ﻿using GitDeployWebApi.Context;
 using GitDeployWebApi.Model;
+using GitDeployWebApi.Model.CompareDB;
 using GitDeployWebApi.Model.ConnectionDbConfig;
 using GitDeployWebApi.Model.GetAllBranchNameInGit;
 using GitDeployWebApi.Model.GetAllGroupDetail;
 using GitDeployWebApi.Model.GetAllGroupName;
 using GitDeployWebApi.Model.GetHistoryPublishedLog;
+using GitDeployWebApi.Model.GetRawFileFromGenerate;
 using GitDeployWebApi.Model.GetRawFileInGit;
 using GitDeployWebApi.Model.User;
 using GitDeployWebApi.Repository.Interface;
@@ -28,13 +30,15 @@ namespace GitDeployWebApi.Controllers
         private readonly IGroupDetailService _groupDetailService;
         private readonly IScriptReplacePathService _scriptReplacePathService;
         private readonly IUserService _userService;
+        private readonly ICompareDbService _compareDbService;
 
         public GitApiController(IPublishFileService _publishFileService
             , IConnectionDbConfigService connectionDbConfigService
             , IGroupNameService groupNameService
             , IGroupDetailService groupDetailService
             , IScriptReplacePathService scriptReplacePathService
-            , IUserService userService)
+            , IUserService userService
+            , ICompareDbService compareDbService)
         {
             this._publishFileService = _publishFileService;
             this._connectionDbConfigService = connectionDbConfigService;
@@ -42,7 +46,7 @@ namespace GitDeployWebApi.Controllers
             _groupDetailService = groupDetailService;
             this._scriptReplacePathService = scriptReplacePathService;
             this._userService = userService;
-
+            _compareDbService = compareDbService;
         }
         [HttpPost("GetFilesFromGitAsync")]
         public async Task<GetFilesFromGitResModel> GetFilesFromGitAsync(GetFilesFromGitReqModel req)
@@ -836,6 +840,61 @@ namespace GitDeployWebApi.Controllers
                 var result = await _userService.GetAll();
 
                 res.Payload = result.OrderByDescending(z => z.id).ToList();
+                res.status_code = "00";
+                res.status_text = "OK";
+                res.status_description = "Successfully";
+
+
+                return res;
+            }
+            catch (Exception ex)
+            {
+                res.status_code = "99";
+                res.status_text = "error";
+                res.status_description = ex.Message;
+                return res;
+            }
+
+
+        }
+
+
+        [HttpPost("CompareDB")]
+        public async Task<CompareDBResModel> CompareDB(CompareDBReqModel req)
+        {
+            var res = new CompareDBResModel();
+            try
+            {
+                var result = await _compareDbService.CompareDb(req);
+
+                res.payload  = result.payload;
+                res.status_code = "00";
+                res.status_text = "OK";
+                res.status_description = "Successfully";
+
+
+                return res;
+            }
+            catch (Exception ex)
+            {
+                res.status_code = "99";
+                res.status_text = "error";
+                res.status_description = ex.Message;
+                return res;
+            }
+
+
+        }
+
+        [HttpPost("GetRawFileFromGenerate")]
+        public async Task<GetRawFileFromGenerateResModel> GetRawFileFromGenerate(GetRawFileFromGenerateReqModel req)
+        {
+            var res = new GetRawFileFromGenerateResModel();
+            try
+            {
+                var result = await _compareDbService.GetRawFileFromGenerate(req);
+
+                res.payload = result.payload;
                 res.status_code = "00";
                 res.status_text = "OK";
                 res.status_description = "Successfully";
